@@ -42,8 +42,8 @@
     "happy-dom": "^15.11.7",
     "prettier": "^3.4.2",
     "typescript": "~6.0.2",
-    "vite": "^8.0.12",
-    "vitest": "^2.1.9",
+    "vite": "^8.4.5",
+    "vitest": "^4.1.12",
     "vue-eslint-parser": "^9.4.3",
     "vue-tsc": "^3.2.8"
   },
