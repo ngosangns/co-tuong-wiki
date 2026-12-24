@@ -4,7 +4,7 @@ Trang web học cờ tướng bằng wiki tương tác: bài học, thế cờ, 
 
 ## Stack
 
-- Frontend: Vue 3 + TypeScript, Vite, Tailwind CSS, Lucide icons
+- Frontend: Vue 3 + TypeScript, Vite, Tailwind CSS, Phosphor icons
 - Backend: Go `net/http`
 - Data: JSON lesson catalog served by the Go API
 
@@ -17,6 +17,8 @@ task build
 task test
 task test:web
 ```
+
+The dev tasks need [Task](https://taskfile.dev/). Analysis needs a Pikafish binary: set `ENGINE_PATH` to it (the default in `Taskfile.yml` is a path on the author's machine).
 
 The API defaults to `http://127.0.0.1:8090`. If port `8090` is already in use, run the API with another port and point the web app at it:
 
@@ -39,14 +41,14 @@ task format
 task format:fix
 task lessons:combined:dry-run
 task lessons:combined
-task build:fairy-stockfish
+task build:fairy-stockfish   # needs FAIRY_STOCKFISH_SRC, see below
 ```
 
 ### Multi-engine analysis
 
 The API defaults to a single engine (Pikafish) for `/api/analyze`. To enable
 Fairy-Stockfish as a secondary engine, build it once with
-`task build:fairy-stockfish ~/path/to/Fairy-Stockfish-src` and point the
+`FAIRY_STOCKFISH_SRC=~/path/to/Fairy-Stockfish-src task build:fairy-stockfish` and point the
 server at the resulting binary:
 
 ```sh
@@ -69,6 +71,11 @@ apps/
   api/  # Go backend for lessons, categories, and position analysis
   web/  # Vue frontend learning experience
 ```
+
+## Docs
+
+- [docs/_index.md](docs/_index.md): feature, spec and plan documents.
+- [scripts/extract-lessons/README.md](scripts/extract-lessons/README.md): importing lessons from external data.
 
 ## Lát Cắt Hiện Tại
 
