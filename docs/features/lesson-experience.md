@@ -52,9 +52,11 @@ The `/combined` frontend page renders a focused three-column workspace: the boar
 
 Timeouts are mapped through `analysis.ErrEngineTimeout` so the public JSON error message does not expose low-level `context deadline exceeded` text. The response still uses the existing `{ "error": "..." }` shape expected by the frontend.
 
+`POST /api/line-evaluation` evaluates up to 64 plies of one line per request. `GET /api/opening?fen=…` looks a position up in `apps/api/data/book/opening-book.json`, built by `scripts/build_opening_book.py`.
+
 ## Validation Coverage
 
-Backend tests cover lesson repository loading, UUID and payload-shape constraints, legal replay validation, combined lesson endpoint behavior, conditional cache `304` behavior, UCI timeout classification, analysis coalescing, and HTTP timeout response mapping. The web build validates the current Vue and TypeScript surface.
+Backend tests cover lesson repository loading, UUID and payload-shape constraints, legal replay validation, combined lesson endpoint behavior, conditional cache `304` behavior, UCI timeout classification, analysis coalescing, and HTTP timeout response mapping. Vitest unit tests (`task test:web`) cover the web core logic, and the web build type-checks the Vue and TypeScript code.
 
 ## Design Language
 

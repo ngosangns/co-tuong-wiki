@@ -1,6 +1,6 @@
 # Extract Lessons from External Data
 
-Pipeline chuyển đổi dữ liệu cờ tướng từ `data/external/` thành lesson format dùng được cho `apps/api/data/lessons/lessons.json`.
+Pipeline chuyển đổi dữ liệu cờ tướng từ `data/external/` thành lesson format dùng được cho `apps/api/data/lessons/lessons.json`. Thư mục `data/external/` không nằm trong repo; cần chuẩn bị riêng.
 
 ## Triết lý an toàn
 
@@ -87,7 +87,7 @@ scripts/extract-lessons/
 │   └── xiangqi_book_parser.py
 ├── transformers/
 │   └── lesson_builder.py
-├── extracted_*.json           # Các file staging (không commit)
+├── extracted_*.json           # Các file staging (đang được commit trong repo)
 ├── README.md                  # File này
 └── extract.log                # Log cũ (nếu có)
 ```

@@ -6,7 +6,7 @@
 - Stack hiện tại giữ nguyên: Vue 3 + TS + Tailwind 4 + d3-hierarchy (frontend); Go `net/http` (backend); Pikafish UCI (engine chính).
 - Thêm vào: Fairy-Stockfish UCI làm engine phụ cho puzzle/so sánh; bộ lưu trữ opening book + move classification cache.
 - Bám sát: `docs/features/lesson-experience.md`, `docs/plans/redesign-responsive-ui.md` (mobile/responsive đã có kế hoạch riêng).
-- Trạng thái: chờ duyệt.
+- Trạng thái: đã triển khai một phần (đối chiếu code ngày 2026-12-24: đa engine, `/api/line-evaluation`, `/api/opening` đã có). Chưa kiểm từng mục.
 
 ## 1. Đánh giá hiện trạng
 
