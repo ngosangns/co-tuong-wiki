@@ -205,14 +205,22 @@ OPENING_NAMES: dict[tuple[str, ...], str] = {
     ("c3c4",): "Tiên nhân chỉ lộ",
     ("g3g4",): "Tiên nhân chỉ lộ",
     # Black answers to the central cannon only.
-    ("h2e2", "b9c7"): "Bình phong mã",
-    ("h2e2", "h9g7"): "Bình phong mã",
-    ("b2e2", "b9c7"): "Bình phong mã",
-    ("b2e2", "h9g7"): "Bình phong mã",
     ("h2e2", "h7e7"): "Thuận pháo",
     ("h2e2", "b7e7"): "Nghịch pháo",
     ("b2e2", "b7e7"): "Thuận pháo",
     ("b2e2", "h7e7"): "Nghịch pháo",
+    # Bình phong mã only when the black move completes both horses on c7 and g7
+    # behind the central cannon opening: Red opened with a central cannon, Black
+    # has moved no cannon and so far made only horse and pawn moves. These are
+    # the real standard-start sequences in the catalog that satisfy this within
+    # the book depth. A single developed horse can also be Phản cung mã or
+    # Đơn đề mã, so the two-ply horse answers are deliberately not named.
+    ("h2e2", "h9g7", "h0g2", "b9c7"): "Bình phong mã",
+    ("b2e2", "b9c7", "b0c2", "h9g7"): "Bình phong mã",
+    ("h2e2", "b9c7", "h0g2", "h9g7"): "Bình phong mã",
+    ("h2e2", "b9c7", "c3c4", "g6g5", "h0g2", "h9g7"): "Bình phong mã",
+    ("h2e2", "b9c7", "c3c4", "g6g5", "b2c2", "h9g7"): "Bình phong mã",
+    ("h2e2", "b9c7", "h0g2", "g6g5", "c3c4", "h9g7"): "Bình phong mã",
 }
 
 

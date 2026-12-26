@@ -104,6 +104,18 @@ def horse_attacks(board, from_square, target_square):
     return board.piece(*leg) is None
 
 
+# Real standard-start sequences in the curated catalog that complete both Black
+# horses on c7 and g7 after Red's central cannon while Black made only horse and
+# pawn moves (no cannon), in the first 8 plies.
+BOTH_HORSE_SEQUENCES = [
+    ("h2e2", "h9g7", "h0g2", "b9c7"),
+    ("b2e2", "b9c7", "b0c2", "h9g7"),
+    ("h2e2", "b9c7", "h0g2", "h9g7"),
+    ("h2e2", "b9c7", "c3c4", "g6g5", "h0g2", "h9g7"),
+    ("h2e2", "b9c7", "c3c4", "g6g5", "b2c2", "h9g7"),
+    ("h2e2", "b9c7", "h0g2", "g6g5", "c3c4", "h9g7"),
+]
+
 EXPECTED_NAMES = {
     ("h2e2",): "Pháo đầu",
     ("b2e2",): "Pháo đầu",
@@ -113,14 +125,11 @@ EXPECTED_NAMES = {
     ("c0e2",): "Phi tượng",
     ("c3c4",): "Tiên nhân chỉ lộ",
     ("g3g4",): "Tiên nhân chỉ lộ",
-    ("h2e2", "b9c7"): "Bình phong mã",
-    ("h2e2", "h9g7"): "Bình phong mã",
-    ("b2e2", "b9c7"): "Bình phong mã",
-    ("b2e2", "h9g7"): "Bình phong mã",
     ("h2e2", "h7e7"): "Thuận pháo",
     ("h2e2", "b7e7"): "Nghịch pháo",
     ("b2e2", "b7e7"): "Thuận pháo",
     ("b2e2", "h7e7"): "Nghịch pháo",
+    **{sequence: "Bình phong mã" for sequence in BOTH_HORSE_SEQUENCES},
 }
 
 
@@ -143,10 +152,14 @@ class OpeningNamesTableTests(unittest.TestCase):
         for sequence, name in bob.OPENING_NAMES.items():
             board = bob.BoardState.from_fen(STANDARD_FEN)
             sides = ("red", "black")
+            boards_before = []
+            pieces_before = []
             for index, uci in enumerate(sequence):
                 side = sides[index % 2]
+                boards_before.append(board)
                 last_piece = board.piece(*square_to_board(uci[:2]))
                 last_move = uci_to_board_move(uci, side)
+                pieces_before.append(last_piece)
                 board = board.apply(last_move)
             self.assertIsNotNone(last_piece)
             last_uci = sequence[-1]
@@ -178,8 +191,26 @@ class OpeningNamesTableTests(unittest.TestCase):
                 self.assertEqual(last_piece.kind, "horse")
                 self.assertIn(from_square, {"b9", "h9"})
                 self.assertIn(to_square, {"c7", "g7"})
-                # The moved horse protects Black's centre pawn on e6.
-                self.assertTrue(horse_attacks(board, to_square, "e6"))
+                self.assertNotIn((sequence[0], sequence[1]), bob.OPENING_NAMES)
+                # Through this move Black only moved horses and soldiers (no cannon).
+                for index in range(0, len(sequence), 2):
+                    self.assertIsNotNone(pieces_before[index + 1])
+                    self.assertIn(pieces_before[index + 1].kind, {"horse", "soldier"})
+                # One horse was already on c7/g7 before the move; this move completes both.
+                before_board = boards_before[-1]
+                def black_horse_at(sq):
+                    piece = before_board.piece(*square_to_board(sq))
+                    return piece is not None and piece.side == "black" and piece.kind == "horse"
+                before_set = {sq for sq in ("c7", "g7") if black_horse_at(sq)}
+                self.assertEqual(len(before_set), 1, sequence)
+                self.assertNotIn(to_square, before_set)
+                after_pieces = {
+                    sq: board.piece(*square_to_board(sq))
+                    for sq in ("c7", "g7")
+                }
+                for piece in after_pieces.values():
+                    self.assertIsNotNone(piece)
+                    self.assertEqual((piece.side, piece.kind), ("black", "horse"))
             elif name in {"Thuận pháo", "Nghịch pháo"}:
                 self.assertIn(sequence[0], {"h2e2", "b2e2"})
                 self.assertEqual(last_piece.side, "black")
@@ -191,6 +222,11 @@ class OpeningNamesTableTests(unittest.TestCase):
             else:
                 self.fail(f"unexpected name {name!r}")
 
+    def test_four_one_horse_entries_are_removed(self):
+        for first_move in ("h2e2", "b2e2"):
+            for horse_move in ("b9c7", "h9g7"):
+                self.assertNotIn((first_move, horse_move), bob.OPENING_NAMES)
+
     def test_both_black_horse_moves_protect_the_centre_pawn(self):
         for first_move in ("h2e2", "b2e2"):
             for horse_move in ("b9c7", "h9g7"):
@@ -198,6 +234,27 @@ class OpeningNamesTableTests(unittest.TestCase):
                 board = board.apply(uci_to_board_move(first_move, "red"))
                 board = board.apply(uci_to_board_move(horse_move, "black"))
                 self.assertTrue(horse_attacks(board, horse_move[2:4], "e6"))
+
+    def test_every_both_horse_sequence_is_a_real_qualified_sequence(self):
+        # Every table entry for Bình phong mã has a first-move central cannon,
+        # an even length ending with Black, and completes both horses on c7/g7.
+        bpm = [sequence for sequence, name in EXPECTED_NAMES.items() if name == "Bình phong mã"]
+        self.assertEqual(sorted(bpm), sorted(BOTH_HORSE_SEQUENCES))
+        for sequence in bpm:
+            self.assertIn(sequence[0], {"h2e2", "b2e2"})
+            self.assertEqual(len(sequence) % 2, 0)
+            board = bob.BoardState.from_fen(STANDARD_FEN)
+            for index, uci in enumerate(sequence):
+                side = "red" if index % 2 == 0 else "black"
+                if side == "black":
+                    source = board.piece(*square_to_board(uci[:2]))
+                    self.assertIsNotNone(source)
+                    self.assertIn(source.kind, {"horse", "soldier"})
+                board = board.apply(uci_to_board_move(uci, side))
+            for sq in ("c7", "g7"):
+                piece = board.piece(*square_to_board(sq))
+                self.assertIsNotNone(piece)
+                self.assertEqual((piece.side, piece.kind), ("black", "horse"))
 
 
 def make_move(uci, side):
@@ -235,8 +292,58 @@ class OpeningNamesBookTests(unittest.TestCase):
         after_cannon_fen = bob.BoardState.from_fen(STANDARD_FEN).apply(make_move("h2e2", "red")).to_fen("black", 1)
         reply = next(position for position in book_standard.values() if position is not root)
         second = next(move for move in reply["moves"] if move["move"] == "7,0->6,2")
-        self.assertEqual(second["name"], "Bình phong mã")
+        # One horse alone is not certain enough to be called Bình phong mã.
+        self.assertEqual(second["name"], "")
         self.assertIn(after_cannon_fen, book_standard)
+
+        # The black move that completes both horses on c7 and g7 gets the name.
+        long_lesson = {
+            "id": "standard-long",
+            "title": "Standard long",
+            "lines": [
+                {
+                    "id": "std-long",
+                    "title": "Std long",
+                    "moves": [
+                        make_move("h2e2", "red"),
+                        make_move("h9g7", "black"),
+                        make_move("h0g2", "red"),
+                        make_move("b9c7", "black"),
+                    ],
+                }
+            ],
+        }
+        book_long = bob.build_book([long_lesson], 8)
+        named = [
+            (fen, move)
+            for fen, entry in book_long.items()
+            for move in entry["moves"]
+            if move["name"] == "Bình phong mã"
+        ]
+        self.assertEqual(len(named), 1)
+        self.assertEqual(named[0][1]["move"], "1,0->2,2")
+
+        # A line where Red did not start with a central cannon never gets the name.
+        other_opening = {
+            "id": "other-opening",
+            "title": "Other opening",
+            "lines": [
+                {
+                    "id": "other",
+                    "title": "Other",
+                    "moves": [
+                        make_move("a0a1", "red"),
+                        make_move("b9c7", "black"),
+                        make_move("h0g2", "red"),
+                        make_move("h9g7", "black"),
+                    ],
+                }
+            ],
+        }
+        book_other = bob.build_book([other_opening], 8)
+        for position in book_other.values():
+            for move in position["moves"]:
+                self.assertEqual(move["name"], "")
 
         book_custom = bob.build_book([custom_clock], 8)
         self.assertTrue(all(move["name"] == "" for position in book_custom.values() for move in position["moves"]))
@@ -275,10 +382,11 @@ class OpeningNamesBookTests(unittest.TestCase):
         allowed_names = set(EXPECTED_NAMES.values())
         # Compute the exact expected named edges by replaying the table.
         expected_edges = {}
-        for sequence, name in EXPECTED_NAMES.items():
+        for sequence in EXPECTED_NAMES:
             board = bob.BoardState.from_fen(STANDARD_FEN)
             for index, uci in enumerate(sequence):
                 side = "red" if index % 2 == 0 else "black"
+                prefix = sequence[: index + 1]
                 parent_fen = board.to_fen(side, (index // 2) + 1)
                 move = uci_to_board_move(uci, side)
                 from_file = move["from"]["file"]
@@ -286,7 +394,8 @@ class OpeningNamesBookTests(unittest.TestCase):
                 to_file = move["to"]["file"]
                 to_rank = move["to"]["rank"]
                 move_key = f"{from_file},{from_rank}->{to_file},{to_rank}"
-                expected_edges[(parent_fen, move_key)] = EXPECTED_NAMES[sequence[: index + 1]]
+                if prefix in EXPECTED_NAMES:
+                    expected_edges[(parent_fen, move_key)] = EXPECTED_NAMES[prefix]
                 board = board.apply(move)
         named_edges = {}
         for position_fen, entry in self.book["positions"].items():
@@ -302,6 +411,40 @@ class OpeningNamesBookTests(unittest.TestCase):
         # not every table move has to occur in the curated lesson catalog.
         self.assertGreater(len(named_edges), 0)
         self.assertLessEqual(set(named_edges), set(expected_edges))
+
+    def test_committed_book_binh_phong_ma_edges_only_complete_both_horses(self):
+        count = 0
+        for position_fen, entry in self.book["positions"].items():
+            side = "red" if position_fen.split()[1] == "w" else "black"
+            board = bob.BoardState.from_fen(position_fen)
+            for move in entry["moves"]:
+                if move["name"] != "Bình phong mã":
+                    continue
+                count += 1
+                self.assertEqual(side, "black", position_fen)
+                from_part, to_part = move["move"].split("->")
+                from_file, from_rank = (int(value) for value in from_part.split(","))
+                to_file, to_rank = (int(value) for value in to_part.split(","))
+                source = board.piece(from_file, from_rank)
+                self.assertIsNotNone(source)
+                self.assertEqual((source.side, source.kind), ("black", "horse"))
+                def black_horse_on(sq):
+                    piece = board.piece(*square_to_board(sq))
+                    return piece is not None and piece.side == "black" and piece.kind == "horse"
+                before = {sq for sq in ("c7", "g7") if black_horse_on(sq)}
+                self.assertEqual(len(before), 1, (position_fen, move))
+                after = board.apply({
+                    "side": "black",
+                    "from": {"file": from_file, "rank": from_rank},
+                    "to": {"file": to_file, "rank": to_rank},
+                })
+                for sq in ("c7", "g7"):
+                    piece = after.piece(*square_to_board(sq))
+                    self.assertIsNotNone(piece, (position_fen, move, sq))
+                    self.assertEqual((piece.side, piece.kind), ("black", "horse"))
+        # Six qualifying sequences in the catalog transpose to five distinct
+        # (position, move) edges (two sequences reach the same final edge).
+        self.assertEqual(count, 5)
 
     def test_committed_book_non_name_fields_stay_consistent_with_lessons(self):
         positions = bob.build_book(self.lessons, self.book["depth"])
