@@ -96,6 +96,7 @@ func LoadRepository(path string) (*Repository, error) {
 		lessons:    loaded,
 		byID:       make(map[string]Lesson, len(loaded)),
 		summaries:  make([]Summary, 0, len(loaded)),
+		categories: make([]string, 0),
 		version:    version,
 		listJSON:   map[string][]byte{},
 		lessonJSON: map[string][]byte{},

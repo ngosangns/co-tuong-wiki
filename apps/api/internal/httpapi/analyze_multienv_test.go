@@ -18,8 +18,8 @@ func TestAnalyzeEndpointMultiEngineReturnsAgreement(t *testing.T) {
 	t.Setenv("ENGINE_KIND", "uci")
 	t.Setenv("ENGINE_PATH", pikafishPath)
 	t.Setenv("ENGINE_FAIRY_PATH", fairyPath)
-	t.Setenv("ENGINE_DEFAULT_TIME_MS", "5")
-	t.Setenv("ENGINE_MAX_TIME_MS", "5")
+	t.Setenv("ENGINE_DEFAULT_TIME_MS", "5000")
+	t.Setenv("ENGINE_MAX_TIME_MS", "5000")
 
 	body := bytes.NewBufferString(`{
 		"fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w - - 0 1",
@@ -72,8 +72,8 @@ func TestAnalyzeEndpointDefaultSingleEngineKeepsLegacyShape(t *testing.T) {
 	t.Setenv("ENGINE_KIND", "uci")
 	t.Setenv("ENGINE_PATH", enginePath)
 	t.Setenv("ENGINE_FAIRY_PATH", "")
-	t.Setenv("ENGINE_DEFAULT_TIME_MS", "5")
-	t.Setenv("ENGINE_MAX_TIME_MS", "5")
+	t.Setenv("ENGINE_DEFAULT_TIME_MS", "5000")
+	t.Setenv("ENGINE_MAX_TIME_MS", "5000")
 
 	body := bytes.NewBufferString(`{
 		"fen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w - - 0 1",

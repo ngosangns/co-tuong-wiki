@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import type { LessonLine } from '../api/types'
-import { applyMove, initialBoard, pieceAt } from '../core/xiangqi'
-import type { BoardState, LessonMove, PieceKind, Side } from '../core/xiangqi'
+import { applyMove, initialBoard } from '../core/xiangqi'
+import type { BoardState, LessonMove, Side } from '../core/xiangqi'
+import { formatMoveNotation } from '../composables/useMoveTrie'
 import { boardFromXiangqiFen } from '../engine/fen'
 import {
   renderTreeGraph,
@@ -112,49 +113,6 @@ function activeGraphNodeId() {
     .reduce((nodeId, move) => moveNodeId(nodeId, moveSignature(move)), startNodeIdForLine(line))
 }
 
-const pieceNames: Record<PieceKind, string> = {
-  general: 'Tướng',
-  advisor: 'Sĩ',
-  elephant: 'Tượng',
-  horse: 'Mã',
-  chariot: 'Xe',
-  cannon: 'Pháo',
-  soldier: 'Tốt',
-}
-
-function sideFileNumber(side: Side, file: number) {
-  return side === 'red' ? file + 1 : 9 - file
-}
-
-function directionLabel(side: Side, fromRank: number, toRank: number) {
-  if (fromRank === toRank) return 'bình'
-  const isForward = side === 'red' ? toRank < fromRank : toRank > fromRank
-  return isForward ? 'tiến' : 'thoái'
-}
-
-function formatParsedMoveNotation(move: LessonMove, boardBefore: BoardState | null) {
-  const piece = boardBefore ? pieceAt(boardBefore, move.from) : null
-  if (!piece) return `(${move.from.file},${move.from.rank}) -> (${move.to.file},${move.to.rank})`
-
-  const verb = directionLabel(move.side, move.from.rank, move.to.rank)
-  const fromFile = sideFileNumber(move.side, move.from.file)
-  const toFile = sideFileNumber(move.side, move.to.file)
-  const distance = Math.abs(move.to.rank - move.from.rank)
-  const usesStepCount =
-    move.from.file === move.to.file &&
-    verb !== 'bình' &&
-    ['chariot', 'cannon', 'general', 'soldier'].includes(piece.kind)
-  const target = usesStepCount ? distance : toFile
-
-  return `${pieceNames[piece.kind]} ${fromFile} ${verb} ${target}`
-}
-
-function formatMoveNotation(move: LessonMove, moveIndex: number, boardBefore: BoardState | null) {
-  const moveNumber = Math.floor(moveIndex / 2) + 1
-  const notation = formatParsedMoveNotation(move, boardBefore)
-  return moveIndex % 2 === 0 ? `${moveNumber}. ${notation}` : `${moveNumber}... ${notation}`
-}
-
 const graphPaths = computed(() =>
   props.lines.map((line) => {
     let board = lineInitialFen(line) ? boardFromXiangqiFen(lineInitialFen(line)) : initialBoard
@@ -227,11 +185,11 @@ const graphData = computed<TreeGraphData>(() => {
     })
   })
 
-  function addTrieNode(node: TrieNode, startKey: string, parent?: TrieNode) {
+  function addTrieNode(node: TrieNode, startKey: string, parent?: TrieNode, firstSide?: Side) {
     const lineIds = Array.from(node.lineIds)
     const label =
       node.move && node.moveIndex !== undefined
-        ? `${formatMoveNotation(node.move, node.moveIndex, node.boardBefore ?? null)}${lineIds.length > 1 ? ` · ${lineIds.length} biến` : ''}`
+        ? `${formatMoveNotation(node.move, node.moveIndex, node.boardBefore ?? null, firstSide ?? node.move.side)}${lineIds.length > 1 ? ` · ${lineIds.length} biến` : ''}`
         : startKey === 'standard'
           ? `Vị trí chuẩn · ${lineIds.length} biến`
           : `Vị trí FEN · ${lineIds.length} biến`
@@ -254,7 +212,9 @@ const graphData = computed<TreeGraphData>(() => {
       })
     }
 
-    node.children.forEach((child) => addTrieNode(child, startKey, node))
+    node.children.forEach((child) =>
+      addTrieNode(child, startKey, node, firstSide ?? child.move?.side ?? 'red'),
+    )
   }
 
   startGroups.forEach((group, key) => {
@@ -445,7 +405,12 @@ onUnmounted(destroyGraph)
             <strong>
               {{
                 selectedMove
-                  ? formatMoveNotation(selectedMove, selectedMoveIndex, selectedBoardBeforeMove)
+                  ? formatMoveNotation(
+                      selectedMove,
+                      selectedMoveIndex,
+                      selectedBoardBeforeMove,
+                      activeLine?.moves?.[0]?.side ?? 'red',
+                    )
                   : 'Bắt đầu'
               }}
             </strong>

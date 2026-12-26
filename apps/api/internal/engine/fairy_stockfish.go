@@ -88,7 +88,7 @@ func (f *FairyStockfishAdapter) Analyze(ctx context.Context, request Request) (R
 		// process for now until we wire a proper persistent process here.
 	}
 
-	resp, err := analysis.Analyze(ctx, internal)
+	resp, err := analysis.AnalyzeWithConfig(ctx, adapterAnalysisConfig(f.config, true), internal)
 	if err != nil {
 		return Response{}, fmt.Errorf("fairy-stockfish analyze: %w", err)
 	}

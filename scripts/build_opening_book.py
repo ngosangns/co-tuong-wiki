@@ -66,7 +66,7 @@ PIECE_LABELS_BLACK = {
     "horse": "Mã",
     "chariot": "Xe",
     "cannon": "Pháo",
-    "soldier": "Binh",
+    "soldier": "Tốt",
 }
 
 NAMESPACE = uuid.UUID("0d2d3945-448a-4a4e-9eb2-cc48ba9e5c75")
@@ -162,21 +162,28 @@ class Piece:
         return PIECE_LABELS_RED[self.kind] if self.side == "red" else PIECE_LABELS_BLACK[self.kind]
 
 
+STEP_COUNT_KINDS = {"chariot", "cannon", "general", "soldier"}
+
+
 def format_notation(board: BoardState, move: dict[str, Any]) -> str:
-    """Render a Vietnamese short notation: 'Mã 8 tiến 7'."""
+    """Render Vietnamese short notation, matching apps/web/src/composables/useMoveTrie.ts."""
     piece = board.piece(move["from"]["file"], move["from"]["rank"])
     if piece is None:
         return f"({move['from']['file']},{move['from']['rank']})→({move['to']['file']},{move['to']['rank']})"
-    from_file = piece.file + 1 if piece.side == "red" else 9 - piece.file
-    to_file = move["to"]["file"] + 1 if piece.side == "red" else 9 - move["to"]["file"]
-    if piece.file == move["to"]["file"]:
+    from_file = 9 - piece.file if piece.side == "red" else piece.file + 1
+    to_file = 9 - move["to"]["file"] if piece.side == "red" else move["to"]["file"] + 1
+    if piece.rank == move["to"]["rank"]:
         verb = "bình"
     else:
         is_forward = (piece.side == "red" and move["to"]["rank"] < move["from"]["rank"]) or (
             piece.side == "black" and move["to"]["rank"] > move["from"]["rank"]
         )
         verb = "tiến" if is_forward else "thoái"
-    return f"{piece.label} {from_file} {verb} {to_file}"
+    uses_step_count = (
+        piece.file == move["to"]["file"] and verb != "bình" and piece.kind in STEP_COUNT_KINDS
+    )
+    target = abs(move["to"]["rank"] - move["from"]["rank"]) if uses_step_count else to_file
+    return f"{piece.label} {from_file} {verb} {target}"
 
 
 def stable_move_uuid(parent_fen: str, move: dict[str, Any]) -> str:
@@ -218,7 +225,8 @@ def build_book(lessons: Iterable[dict[str, Any]], depth: int) -> dict[str, dict[
                 side = move.get("side")
                 if side is None:
                     break
-                if board.piece(move["from"]["file"], move["from"]["rank"]) is None:
+                source_piece = board.piece(move["from"]["file"], move["from"]["rank"])
+                if source_piece is None or source_piece.side != side:
                     # Replay is broken (data inconsistency); skip the rest of this line.
                     break
                 try:

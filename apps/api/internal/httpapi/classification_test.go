@@ -52,8 +52,8 @@ func TestLineEvaluationIncludesClassificationForPlayedMoves(t *testing.T) {
 	t.Setenv("ENGINE_KIND", "uci")
 	t.Setenv("ENGINE_PATH", enginePath)
 	t.Setenv("ENGINE_FAIRY_PATH", "")
-	t.Setenv("ENGINE_DEFAULT_TIME_MS", "5")
-	t.Setenv("ENGINE_MAX_TIME_MS", "5")
+	t.Setenv("ENGINE_DEFAULT_TIME_MS", "5000")
+	t.Setenv("ENGINE_MAX_TIME_MS", "5000")
 
 	body := bytes.NewBufferString(`{
 		"plies": [

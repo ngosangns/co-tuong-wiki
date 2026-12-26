@@ -77,7 +77,7 @@ export function moveNodeId(parentId: string, signature: string): string {
 }
 
 function sideFileNumber(side: Side, file: number): number {
-  return side === 'red' ? file + 1 : 9 - file
+  return side === 'red' ? 9 - file : file + 1
 }
 
 function directionLabel(side: Side, fromRank: number, toRank: number): 'tiến' | 'thoái' | 'bình' {
@@ -107,10 +107,11 @@ export function formatMoveNotation(
   move: LessonMove,
   moveIndex: number,
   boardBefore: BoardState | null,
+  firstSide: Side = 'red',
 ): string {
-  const moveNumber = Math.floor(moveIndex / 2) + 1
+  const moveNumber = Math.floor((moveIndex + (firstSide === 'black' ? 1 : 0)) / 2) + 1
   const notation = formatParsedMoveNotation(move, boardBefore)
-  return moveIndex % 2 === 0 ? `${moveNumber}. ${notation}` : `${moveNumber}... ${notation}`
+  return move.side === 'red' ? `${moveNumber}. ${notation}` : `${moveNumber}... ${notation}`
 }
 
 export function lineMoves(line: LessonLine): LessonMove[] {
@@ -205,11 +206,11 @@ export function buildMoveTrie(
 export function serializeTrie(startGroups: Map<string, { root: MoveTrieNode }>): SerializedTrieNode[] {
   const out: SerializedTrieNode[] = []
 
-  function visit(node: MoveTrieNode, startKey: string): SerializedTrieNode {
+  function visit(node: MoveTrieNode, startKey: string, firstSide?: Side): SerializedTrieNode {
     const lineIds = Array.from(node.lineIds)
     const longLabel =
       node.move && node.moveIndex !== undefined
-        ? `${formatMoveNotation(node.move, node.moveIndex, node.boardBefore ?? null)}${lineIds.length > 1 ? ` · ${lineIds.length} biến` : ''}`
+        ? `${formatMoveNotation(node.move, node.moveIndex, node.boardBefore ?? null, firstSide ?? node.move.side)}${lineIds.length > 1 ? ` · ${lineIds.length} biến` : ''}`
         : startKey === 'standard'
           ? `Vị trí chuẩn · ${lineIds.length} biến`
           : `Vị trí FEN · ${lineIds.length} biến`
@@ -232,7 +233,9 @@ export function serializeTrie(startGroups: Map<string, { root: MoveTrieNode }>):
       state: node.move ? 'future' : 'start',
       shortLabel,
       longLabel,
-      children: Array.from(node.children.values()).map((child) => visit(child, startKey)),
+      children: Array.from(node.children.values()).map((child) =>
+        visit(child, startKey, firstSide ?? child.move?.side ?? 'red'),
+      ),
     }
   }
 

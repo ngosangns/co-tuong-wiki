@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+
+upstream=$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null || true)
+if [ -n "$upstream" ] && git rev-parse --verify "$upstream" >/dev/null 2>&1; then
+  changed=$(git diff --name-only "$upstream" HEAD)
+elif git rev-parse --verify 'origin/main' >/dev/null 2>&1; then
+  changed=$(git diff --name-only origin/main HEAD)
+elif git rev-parse --verify 'HEAD~1' >/dev/null 2>&1; then
+  changed=$(git diff --name-only HEAD~1 HEAD)
+else
+  changed=$(git show --name-only --pretty=format: HEAD)
+fi
+
+if printf '%s\n' "$changed" | grep -Eq '^(apps/api/|apps/web/(src|package)|scripts/|formal/|\.githooks/|Taskfile\.yml|\.github/)'; then
+  echo "pre-push: code changed, running formal checks"
+  bash formal/run-all.sh
+else
+  echo "pre-push: no code changes affecting formal checks"
+fi

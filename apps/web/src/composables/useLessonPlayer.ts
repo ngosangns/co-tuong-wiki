@@ -63,6 +63,7 @@ export function useLessonPlayer(lessonSource: MaybeRefOrGetter<Lesson>) {
     activeLineId,
     activeMoveIndex,
     activeMoves,
+    visibleMoves,
     board,
     currentMove,
     selectedChoice,

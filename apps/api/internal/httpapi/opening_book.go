@@ -163,7 +163,7 @@ func (s *Server) handleOpeningLookup(w http.ResponseWriter, r *http.Request) {
 		})
 	}
 	etag := openingETag(fen, entry)
-	if match := r.Header.Get("If-None-Match"); match != "" && match == etag {
+	if matchesETag(r.Header.Get("If-None-Match"), etag) {
 		w.Header().Set("ETag", etag)
 		w.WriteHeader(http.StatusNotModified)
 		return

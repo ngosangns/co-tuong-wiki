@@ -98,3 +98,43 @@ tasks:
     desc: Build Fairy-Stockfish with the Xiangqi ruleset.
     cmds:
       - bash scripts/build_fairy_stockfish.sh
+
+  test:python:
+    desc: Run Python data-script tests.
+    cmds:
+      - python3 -m unittest discover -s scripts/tests
+
+  formal:property:
+    desc: Run property and corpus tests on the real code (TS, Go, Python).
+    cmds:
+      - bash formal/run-tests.sh
+
+  formal:specs:
+    desc: Run the TLA+ models with TLC.
+    cmds:
+      - bash formal/run-specs.sh
+
+  formal:
+    desc: Run all formal checks plus the web suite with coverage.
+    cmds:
+      - bash formal/run-all.sh
+
+  coverage:
+    desc: Enforce coverage floors for web and Go.
+    cmds:
+      - npm --prefix apps/web run test:coverage
+      - bash formal/check-coverage.sh
+
+  hooks:install:
+    desc: Point git hooks at the checked-in .githooks folder.
+    cmds:
+      - git config core.hooksPath .githooks
+
+  gate:
+    desc: Build, lint and run all tests, coverage and formal models.
+    cmds:
+      - task formal
+      - bash formal/check-coverage.sh
+      - npm --prefix apps/web run lint
+      - npm --prefix apps/web run format
+      - npm --prefix apps/web run build

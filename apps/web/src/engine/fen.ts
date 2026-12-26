@@ -130,10 +130,11 @@ export function coordinateToEngineSquare(coordinate: Coordinate) {
 }
 
 export function engineSquareToCoordinate(square: string): Coordinate | null {
-  const file = files.indexOf(square[0] ?? '')
+  if (!/^[a-i][0-9]$/.test(square)) return null
+  const file = files.indexOf(square[0])
   const rank = Number(square[1])
 
-  if (file < 0 || Number.isNaN(rank) || rank < 0 || rank > 9) return null
+  if (file < 0 || rank < 0 || rank > 9) return null
   return { file, rank: 9 - rank }
 }
 
@@ -142,6 +143,7 @@ export function lessonMoveToEngineNotation(move: { from: Coordinate; to: Coordin
 }
 
 export function engineNotationToMove(notation: string) {
+  if (!/^[a-i][0-9][a-i][0-9]$/.test(notation)) return null
   const from = engineSquareToCoordinate(notation.slice(0, 2))
   const to = engineSquareToCoordinate(notation.slice(2, 4))
 

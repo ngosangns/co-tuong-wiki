@@ -3,7 +3,15 @@ import { PhArrowsOutSimple } from '@phosphor-icons/vue'
 import { computed, nextTick, onMounted, watch } from 'vue'
 import { hierarchy, tree } from 'd3-hierarchy'
 import type { LessonLine } from '../api/types'
-import { buildActiveNodeId, useMoveTrie, type SerializedTrieNode } from '../composables/useMoveTrie'
+import {
+  buildActiveNodeId,
+  lineMoves,
+  moveNodeId,
+  moveSignature,
+  startNodeIdForLine,
+  useMoveTrie,
+  type SerializedTrieNode,
+} from '../composables/useMoveTrie'
 
 const props = defineProps<{
   lines: LessonLine[]
@@ -108,6 +116,10 @@ const activeNodeId = computed(() =>
 
 const activePosition = computed(() => positionedLookup.value.get(activeNodeId.value))
 
+function isStartNodeId(id: string): boolean {
+  return !id.includes('/move:')
+}
+
 interface NodeStatePosition {
   id: string
   state: 'active' | 'past' | 'future' | 'start'
@@ -122,7 +134,7 @@ const stateDecorations = computed<NodeStatePosition[]>(() =>
     .map((node) => {
       const containsActiveLine = node.lineId === props.activeLineId
       let state: NodeStatePosition['state'] = 'future'
-      if (node.id.startsWith('start:')) {
+      if (isStartNodeId(node.id)) {
         state = containsActiveLine && props.activeMoveIndex <= 0 ? 'active' : 'start'
       } else {
         const moveIndex = parseMoveIndexFromId(node.id)
@@ -148,15 +160,16 @@ function parseMoveIndexFromId(id: string): number | undefined {
 
 const activePathIds = computed<Set<string>>(() => {
   const set = new Set<string>()
-  if (!activeNodeId.value) return set
-  set.add(`start:${encodeURIComponent(props.initialFen ?? 'standard')}`)
-  let current = `start:${encodeURIComponent(props.initialFen ?? 'standard')}`
-  for (let i = 0; i < props.activeMoveIndex; i++) {
-    const next = `${current}/move:${i}`
-    if (positionedLookup.value.has(next)) {
-      set.add(next)
-      current = next
-    }
+  const line = props.lines.find((item) => item.id === props.activeLineId)
+  if (!line) return set
+  let current = startNodeIdForLine(line, props.initialFen)
+  if (!positionedLookup.value.has(current)) return set
+  set.add(current)
+  for (const move of lineMoves(line).slice(0, props.activeMoveIndex)) {
+    const next = moveNodeId(current, moveSignature(move))
+    if (!positionedLookup.value.has(next)) break
+    set.add(next)
+    current = next
   }
   return set
 })
@@ -177,7 +190,7 @@ const activeEdgeDecorations = computed<Array<{ from: PositionedNode; to: Positio
 
 function nodeLabel(node: NodeStatePosition): string {
   const position = positionedLookup.value.get(node.id)
-  if (node.id.startsWith('start:')) {
+  if (isStartNodeId(node.id)) {
     return 'Vị trí chuẩn — nhánh gốc'
   }
   if (!position) return node.id

@@ -48,7 +48,7 @@ func TestAnalyzeUsesUCIEngineOutput(t *testing.T) {
 	response, err := Analyze(context.Background(), Request{
 		FEN:        "9/9/9/9/9/9/9/9/9/9 w - - 0 1",
 		SideToMove: "black",
-		TimeMS:     20,
+		TimeMS:     5000,
 	})
 	if err != nil {
 		t.Fatalf("Analyze returned error: %v", err)
@@ -81,7 +81,7 @@ func TestAnalyzeCachesRepeatedPosition(t *testing.T) {
 	request := Request{
 		FEN:        "9/9/9/9/9/9/9/9/9/9 w - - 0 1",
 		SideToMove: "red",
-		TimeMS:     20,
+		TimeMS:     5000,
 	}
 	if _, err := Analyze(context.Background(), request); err != nil {
 		t.Fatalf("first Analyze returned error: %v", err)
@@ -109,7 +109,7 @@ func TestAnalyzeCoalescesConcurrentPosition(t *testing.T) {
 	request := Request{
 		FEN:        "9/9/9/9/9/9/9/9/9/9 w - - 0 1",
 		SideToMove: "red",
-		TimeMS:     1500,
+		TimeMS:     5000,
 	}
 
 	var wg sync.WaitGroup

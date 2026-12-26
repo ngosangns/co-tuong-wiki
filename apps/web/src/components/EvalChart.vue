@@ -100,14 +100,18 @@ function buildPliesForLine(line: LessonLine): LineEvaluationPly[] {
   return plies
 }
 
+let requestId = 0
+
 async function loadEvaluation() {
+  const token = ++requestId
   const line = activeLine.value
+  results.value = []
+  errorMessage.value = ''
   if (!line || !line.moves || line.moves.length === 0) {
-    results.value = []
+    isLoading.value = false
     return
   }
   isLoading.value = true
-  errorMessage.value = ''
   try {
     const plies = buildPliesForLine(line)
     const openingFen = line.initialFen ?? props.initialFen
@@ -115,12 +119,14 @@ async function loadEvaluation() {
       openingFen,
       plies,
     })
+    if (token !== requestId || activeLine.value !== line) return
     results.value = response.plies
   } catch (error) {
+    if (token !== requestId || activeLine.value !== line) return
     errorMessage.value = error instanceof Error ? error.message : 'Không thể đánh giá ván cờ.'
     results.value = []
   } finally {
-    isLoading.value = false
+    if (token === requestId) isLoading.value = false
   }
 }
 

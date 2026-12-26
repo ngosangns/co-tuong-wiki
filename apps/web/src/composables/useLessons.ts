@@ -1,4 +1,4 @@
-import { computed, ref, watch } from 'vue'
+import { computed, getCurrentScope, onScopeDispose, ref, watch } from 'vue'
 import { fetchCategories, fetchLesson, fetchLessons } from '../api/client'
 import type { Lesson, LessonSummary } from '../api/types'
 
@@ -132,24 +132,36 @@ export function useLessons() {
   }
 
   window.addEventListener('popstate', syncLessonFromPath)
+  if (getCurrentScope()) {
+    onScopeDispose(() => window.removeEventListener('popstate', syncLessonFromPath))
+  }
+
+  let lessonRequestId = 0
 
   watch(
     activeLessonId,
     async (lessonId) => {
+      const requestId = ++lessonRequestId
+      activeLesson.value = null
+      errorMessage.value = ''
+
       if (!lessonId) {
-        activeLesson.value = null
+        isLoading.value = false
         return
       }
 
       isLoading.value = true
-      errorMessage.value = ''
 
       try {
-        activeLesson.value = await fetchLesson(lessonId)
+        const nextLesson = await fetchLesson(lessonId)
+        if (requestId !== lessonRequestId || activeLessonId.value !== lessonId) return
+        activeLesson.value = nextLesson
       } catch (error) {
+        if (requestId !== lessonRequestId || activeLessonId.value !== lessonId) return
+        activeLesson.value = null
         errorMessage.value = error instanceof Error ? error.message : 'Không thể tải bài học.'
       } finally {
-        isLoading.value = false
+        if (requestId === lessonRequestId) isLoading.value = false
       }
     },
     { immediate: false },

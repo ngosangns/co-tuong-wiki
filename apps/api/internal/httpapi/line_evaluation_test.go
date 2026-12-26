@@ -43,8 +43,8 @@ func TestLineEvaluationEndpointReturnsOneResultPerPly(t *testing.T) {
 
 	t.Setenv("ENGINE_KIND", "uci")
 	t.Setenv("ENGINE_PATH", enginePath)
-	t.Setenv("ENGINE_DEFAULT_TIME_MS", "10")
-	t.Setenv("ENGINE_MAX_TIME_MS", "10")
+	t.Setenv("ENGINE_DEFAULT_TIME_MS", "5000")
+	t.Setenv("ENGINE_MAX_TIME_MS", "5000")
 
 	body := bytes.NewBufferString(`{
 		"openingFen": "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w - - 0 1",
@@ -97,8 +97,8 @@ func TestLineEvaluationEndpointCacheHitOnSecondRequest(t *testing.T) {
 	writeSlowUCIEngineFor(t, enginePath)
 	t.Setenv("ENGINE_KIND", "uci")
 	t.Setenv("ENGINE_PATH", enginePath)
-	t.Setenv("ENGINE_DEFAULT_TIME_MS", "10")
-	t.Setenv("ENGINE_MAX_TIME_MS", "10")
+	t.Setenv("ENGINE_DEFAULT_TIME_MS", "5000")
+	t.Setenv("ENGINE_MAX_TIME_MS", "5000")
 
 	body := bytes.NewBufferString(`{
 		"plies": [

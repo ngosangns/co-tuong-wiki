@@ -3,7 +3,8 @@ import { PhActivity, PhGauge } from '@phosphor-icons/vue'
 import { computed } from 'vue'
 import { engineNotationToMove } from '../engine/fen'
 import { pieceAt } from '../core/xiangqi'
-import type { BoardState, Coordinate, LessonMove, Piece, PieceKind } from '../core/xiangqi'
+import type { BoardState, Coordinate, LessonMove } from '../core/xiangqi'
+import { formatParsedMoveNotation } from '../composables/useMoveTrie'
 import type { EngineEvaluation, EngineMove, EngineStatus } from '../engine/types'
 import Card from './ui/card.vue'
 import CardHeader from './ui/card-header.vue'
@@ -20,29 +21,6 @@ const props = defineProps<{
   errorMessage?: string
   compact?: boolean
 }>()
-
-const pieceNames: Record<PieceKind, string> = {
-  general: 'Tướng',
-  advisor: 'Sĩ',
-  elephant: 'Tượng',
-  horse: 'Mã',
-  chariot: 'Xe',
-  cannon: 'Pháo',
-  soldier: 'Binh',
-}
-
-function displayFile(file: number) {
-  return 9 - file
-}
-
-function displayPieceName(piece: Piece) {
-  if (piece.kind === 'soldier' && piece.side === 'black') return 'Tốt'
-  return pieceNames[piece.kind]
-}
-
-function usesDestinationFile(piece: Piece) {
-  return piece.kind === 'horse' || piece.kind === 'elephant' || piece.kind === 'advisor'
-}
 
 function rawEngineCoordinate(square: string): Coordinate | null {
   const files = 'abcdefghi'
@@ -79,19 +57,7 @@ function formatXiangqiMove(move: EngineEvaluation['bestMove']) {
   if (!candidate?.piece) return `${move.notation.slice(0, 2)} → ${move.notation.slice(2, 4)}`
 
   const { from, to, piece } = candidate
-  const fromFile = displayFile(from.file)
-  const toFile = displayFile(to.file)
-  const rankDistance = Math.abs(to.rank - from.rank)
-
-  if (from.rank === to.rank) {
-    return `${displayPieceName(piece)} ${fromFile} bình ${toFile}`
-  }
-
-  const isForward = piece.side === 'red' ? to.rank < from.rank : to.rank > from.rank
-  const direction = isForward ? 'tiến' : 'thoái'
-  const destination = usesDestinationFile(piece) ? toFile : rankDistance
-
-  return `${displayPieceName(piece)} ${fromFile} ${direction} ${destination}`
+  return formatParsedMoveNotation({ id: 'engine', side: piece.side, from, to, comment: '' }, props.board)
 }
 
 const scoreLabel = computed(() => {

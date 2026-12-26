@@ -3,8 +3,6 @@ package httpapi
 import (
 	"encoding/json"
 	"net/http"
-	"sync"
-	"time"
 
 	"co-tuong-wiki-api/internal/cacheutil"
 	"co-tuong-wiki-api/internal/engine"
@@ -55,13 +53,6 @@ type lineEvaluationResponse struct {
 	CacheKey string                  `json:"-"`
 }
 
-const lineEvaluationCacheTTL = time.Hour
-
-var (
-	lineEvaluationCacheMu sync.Mutex
-	lineEvaluationCache   = newLineEvaluationByteCache(256)
-)
-
 func newLineEvaluationByteCache(maxEntries int) *cacheutil.ByteCache {
 	return cacheutil.NewByteCache(maxEntries)
 }
@@ -98,7 +89,7 @@ func (s *Server) handleLineEvaluation(w http.ResponseWriter, r *http.Request) {
 	}
 
 	cacheKey := buildLineEvaluationCacheKey(engineName, request.OpeningFen, request.Plies)
-	if body, ok := lineEvaluationCache.Get(cacheKey); ok {
+	if body, ok := s.lineEvalCache.Get(cacheKey); ok {
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.Header().Set("X-Cache", "hit")
 		w.WriteHeader(http.StatusOK)
@@ -189,7 +180,7 @@ func (s *Server) handleLineEvaluation(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusInternalServerError, "could not encode line evaluation")
 		return
 	}
-	lineEvaluationCache.Set(cacheKey, body)
+	s.lineEvalCache.Set(cacheKey, body)
 
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.Header().Set("X-Cache", "miss")

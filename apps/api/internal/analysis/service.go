@@ -31,7 +31,18 @@ func Analyze(ctx context.Context, request Request) (Response, error) {
 }
 
 func AnalyzeWithMeta(ctx context.Context, request Request) (Response, AnalyzeMeta, error) {
-	config := ConfigFromEnv()
+	return AnalyzeWithConfigMeta(ctx, ConfigFromEnv(), request)
+}
+
+// AnalyzeWithConfig runs an analysis with an explicit engine configuration so
+// independently configured adapters (for example Pikafish and Fairy-Stockfish)
+// each launch their own binary instead of sharing the environment's primary path.
+func AnalyzeWithConfig(ctx context.Context, config Config, request Request) (Response, error) {
+	response, _, err := AnalyzeWithConfigMeta(ctx, config, request)
+	return response, err
+}
+
+func AnalyzeWithConfigMeta(ctx context.Context, config Config, request Request) (Response, AnalyzeMeta, error) {
 	if config.Kind != "uci" {
 		return Response{}, AnalyzeMeta{}, fmt.Errorf("%w: ENGINE_KIND must be uci", ErrEngineUnavailable)
 	}

@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"strings"
+	"time"
 
 	"co-tuong-wiki-api/internal/analysis"
 )
@@ -62,7 +63,7 @@ func (p *PikafishAdapter) Analyze(ctx context.Context, request Request) (Respons
 		}
 	}
 
-	internal, err := analysis.Analyze(ctx, translated)
+	internal, err := analysis.AnalyzeWithConfig(ctx, adapterAnalysisConfig(p.config, false), translated)
 	if err != nil {
 		return Response{}, fmt.Errorf("pikafish analyze: %w", err)
 	}
@@ -99,4 +100,37 @@ func convertResponse(internal analysis.Response) Response {
 		})
 	}
 	return out
+}
+
+
+// adapterAnalysisConfig converts the adapter's config into an analysis.Config,
+// keeping environment defaults for unset search limits while always pointing
+// the analysis runner at this adapter's own binary path.
+func adapterAnalysisConfig(config Config, forceUCI bool) analysis.Config {
+	cfg := analysis.ConfigFromEnv()
+	if strings.TrimSpace(config.Path) != "" {
+		cfg.Path = config.Path
+	}
+	if config.Kind != "" {
+		cfg.Kind = config.Kind
+	}
+	if forceUCI {
+		cfg.Kind = "uci"
+	}
+	if config.DefaultTimeMS > 0 {
+		cfg.DefaultTimeMS = config.DefaultTimeMS
+	}
+	if config.MaxTimeMS > 0 {
+		cfg.MaxTimeMS = config.MaxTimeMS
+	}
+	if config.DefaultDepth > 0 {
+		cfg.DefaultDepth = config.DefaultDepth
+	}
+	if config.MaxDepth > 0 {
+		cfg.MaxDepth = config.MaxDepth
+	}
+	if config.TimeoutSlack > 0 {
+		cfg.TimeoutSlack = time.Duration(config.TimeoutSlack) * time.Millisecond
+	}
+	return cfg
 }

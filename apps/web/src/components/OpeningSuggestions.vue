@@ -25,16 +25,24 @@ const errorMessage = ref('')
 
 const fen = computed(() => boardToXiangqiFen(props.board, props.sideToMove, Math.floor(props.ply / 2) + 1))
 
+let requestId = 0
+
 async function loadBook() {
+  const token = ++requestId
+  const requestedFen = fen.value
   isLoading.value = true
   errorMessage.value = ''
+  book.value = null
   try {
-    book.value = await fetchOpeningBook(fen.value)
+    const result = await fetchOpeningBook(requestedFen)
+    if (token !== requestId || requestedFen !== fen.value) return
+    book.value = result
   } catch (error) {
+    if (token !== requestId || requestedFen !== fen.value) return
     errorMessage.value = error instanceof Error ? error.message : 'Không thể tra cứu opening book.'
     book.value = null
   } finally {
-    isLoading.value = false
+    if (token === requestId) isLoading.value = false
   }
 }
 

@@ -272,7 +272,7 @@ def merge_staging_files(
         print(f"\nProcessing staging file: {sf.name}")
         try:
             incoming = load_lessons(sf)
-        except Exception as e:
+        except (Exception, SystemExit) as e:
             print(f"  ERROR loading {sf}: {e}")
             skipped_invalid.append(str(sf))
             continue

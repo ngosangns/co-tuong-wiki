@@ -22,6 +22,7 @@ type Server struct {
 	combinedMu    sync.Mutex
 	combinedCache *combinedLessonCache
 	engines       *engine.Registry
+	lineEvalCache *cacheutil.ByteCache
 }
 
 type combinedLessonCache struct {
@@ -82,9 +83,10 @@ const defaultXiangqiFEN = "rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNB
 func NewServer(repository *lessons.Repository) http.Handler {
 	registry := buildEngineRegistry()
 	server := &Server{
-		repository: repository,
-		mux:        http.NewServeMux(),
-		engines:    registry,
+		repository:    repository,
+		mux:           http.NewServeMux(),
+		engines:       registry,
+		lineEvalCache: newLineEvaluationByteCache(256),
 	}
 	server.routes()
 	return server
@@ -653,17 +655,22 @@ func (s *Server) handleAnalyze(w http.ResponseWriter, r *http.Request) {
 	}
 
 	payload := analyzeAPIResponse{Engines: sourcesToNames(sources)}
+	primarySource := engine.Source("")
 	if primary, ok := results[engine.SourcePikafish]; ok {
 		primaryCopy := primary
 		payload.Primary = &primaryCopy
+		primarySource = engine.SourcePikafish
 	} else if primary, ok := results[sources[0]]; ok {
 		primaryCopy := primary
 		payload.Primary = &primaryCopy
+		primarySource = sources[0]
 	}
-	if secondarySource, ok := findSecondary(sources, engine.SourcePikafish); ok {
-		if secondary, ok := results[secondarySource]; ok {
-			secondaryCopy := secondary
-			payload.Secondary = &secondaryCopy
+	if primarySource != "" {
+		if secondarySource, ok := findSecondary(sources, primarySource); ok {
+			if secondary, ok := results[secondarySource]; ok {
+				secondaryCopy := secondary
+				payload.Secondary = &secondaryCopy
+			}
 		}
 	}
 

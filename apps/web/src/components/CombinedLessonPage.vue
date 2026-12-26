@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PhCaretLeft, PhCaretRight } from '@phosphor-icons/vue'
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { fetchCombinedLesson, fetchCombinedNextSteps } from '../api/client'
 import type { Lesson, LessonLine, LessonPhase } from '../api/types'
 import { useLessonPlayer } from '../composables/useLessonPlayer'
@@ -32,7 +32,7 @@ const emptyLesson: Lesson = {
 const lesson = ref<Lesson>(emptyLesson)
 const isLoading = ref(true)
 const errorMessage = ref('')
-const loadingPhases = ref<Record<LessonPhase, boolean>>({ opening: false, middlegame: false, endgame: false })
+const loadingKeys = ref<Record<string, boolean>>({})
 const selectedPhase = ref<LessonPhase>('opening')
 const player = useLessonPlayer(lesson)
 const moveEvaluation = useMoveEvaluation(player)
@@ -81,8 +81,18 @@ const nextMoveTargets = computed(() =>
 const nextMovePreviews = computed(() => nextMoveTargets.value.map((target) => target.move))
 const nextGraphChoices = computed(() => new Set(nextMovePreviews.value.map(moveSignature)))
 const activeMoveComment = computed(() => player.currentMove.value?.comment ?? '')
+const activeNodeRequestKey = computed(() =>
+  [
+    activePhase.value,
+    activeStartKey.value,
+    player.activeMoveIndex.value,
+    activeMovePrefix.value.join(';'),
+  ].join('|'),
+)
 const canGoPrevious = computed(() => player.activeMoveIndex.value > 0)
-const canGoNext = computed(() => !loadingPhases.value[activePhase.value] && nextGraphChoices.value.size === 1)
+const canGoNext = computed(
+  () => !loadingKeys.value[activeNodeRequestKey.value] && nextGraphChoices.value.size === 1,
+)
 
 const activeMobileTab = ref<'board' | 'inspector' | 'graph'>('board')
 const mobileTabs = [
@@ -121,28 +131,32 @@ function lineMatchesActivePrefix(line: LessonLine) {
 
 async function ensureActiveNodeMoves(count: number) {
   const phase = activePhase.value
+  const initialFen = activeStartKey.value
+  const moveIndex = player.activeMoveIndex.value
+  const prefix = player.activeMoves.value.slice(0, moveIndex)
+  const key = activeNodeRequestKey.value
   const lines = activeNodeLines.value
-  if (
-    !lines.length ||
-    loadingPhases.value[phase] ||
-    lines.every((line) => (line.moves?.length ?? 0) >= count)
-  )
+  if (!lines.length || loadingKeys.value[key] || lines.every((line) => (line.moves?.length ?? 0) >= count))
     return
 
-  loadingPhases.value = { ...loadingPhases.value, [phase]: true }
+  loadingKeys.value = { ...loadingKeys.value, [key]: true }
   try {
     const window = await fetchCombinedNextSteps({
       phase,
-      initialFen: activeStartKey.value,
-      from: player.activeMoveIndex.value,
-      limit: Math.max(1, count - player.activeMoveIndex.value),
-      prefix: player.activeMoves.value.slice(0, player.activeMoveIndex.value),
+      initialFen,
+      from: moveIndex,
+      limit: Math.max(1, count - moveIndex),
+      prefix,
     })
     window.lines.forEach((line) => updateLineMoves(line.lineId, line.from, line.moves, line.totalMoves))
   } catch (error) {
-    errorMessage.value = error instanceof Error ? error.message : 'Không thể tải nước tiếp theo.'
+    if (key === activeNodeRequestKey.value) {
+      errorMessage.value = error instanceof Error ? error.message : 'Không thể tải nước tiếp theo.'
+    }
   } finally {
-    loadingPhases.value = { ...loadingPhases.value, [phase]: false }
+    const next = { ...loadingKeys.value }
+    delete next[key]
+    loadingKeys.value = next
   }
 }
 
@@ -189,6 +203,7 @@ onMounted(async () => {
   try {
     const overview = await fetchCombinedLesson()
     lesson.value = overview
+    await nextTick()
     await ensureActiveNodeMoves(1)
   } catch (error) {
     errorMessage.value = error instanceof Error ? error.message : 'Không thể tải lesson tổng hợp.'

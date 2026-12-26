@@ -12,7 +12,9 @@
     "lint": "eslint src --max-warnings=0",
     "lint:fix": "eslint src --fix",
     "format": "prettier --check \"src/**/*.{ts,vue}\"",
-    "format:fix": "prettier --write \"src/**/*.{ts,vue}\""
+    "format:fix": "prettier --write \"src/**/*.{ts,vue}\"",
+    "test:coverage": "vitest run --coverage",
+    "test:shuffle": "vitest run --sequence.shuffle"
   },
   "dependencies": {
     "@phosphor-icons/vue": "^2.2.1",
@@ -35,10 +37,12 @@
     "@typescript-eslint/eslint-plugin": "^8.20.0",
     "@typescript-eslint/parser": "^8.20.0",
     "@vitejs/plugin-vue": "^6.0.6",
+    "@vitest/coverage-v8": "^4.1.12",
     "@vue/test-utils": "^2.4.6",
     "@vue/tsconfig": "^0.9.1",
     "eslint": "^9.18.0",
     "eslint-plugin-vue": "^9.32.0",
+    "fast-check": "^4.11.0",
     "happy-dom": "^21.0.4",
     "prettier": "^3.4.2",
     "typescript": "~6.0.2",

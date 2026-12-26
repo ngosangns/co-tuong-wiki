@@ -14,5 +14,18 @@ export default defineConfig({
     environment: 'happy-dom',
     globals: true,
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
+    setupFiles: ['./src/test/setup.ts'],
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.{ts,vue}'],
+      exclude: ['src/**/*.{test,spec}.{ts,tsx}', 'src/test/**', 'src/main.ts'],
+      reporter: ['text-summary', 'text'],
+      thresholds: {
+        statements: 95,
+        branches: 87,
+        functions: 95,
+        lines: 97,
+      },
+    },
   },
 })

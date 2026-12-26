@@ -44,8 +44,8 @@ function onTouchEnd(event: TouchEvent) {
 
 const ranks = Array.from({ length: 10 }, (_, rank) => rank)
 const files = Array.from({ length: 9 }, (_, file) => file)
-const redFileLabels = files.map((file) => String(file + 1))
-const blackFileLabels = files.map((file) => String(9 - file))
+const redFileLabels = files.map((file) => String(9 - file))
+const blackFileLabels = files.map((file) => String(file + 1))
 
 const currentFrom = computed(() => props.currentMove?.from)
 const currentTo = computed(() => props.currentMove?.to)
