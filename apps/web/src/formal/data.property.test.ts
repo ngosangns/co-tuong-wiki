@@ -52,6 +52,15 @@ function readJson<T>(relativePath: string): T {
   return JSON.parse(readFileSync(resolve(root, relativePath), 'utf-8')) as T
 }
 
+const STANDARD_FEN = 'rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w - - 0 1'
+
+function assertFenTurnMatchesFirstMove(label: string, initialFen: string | undefined, moves: RawMove[]) {
+  const fen = (initialFen ?? '').trim() || STANDARD_FEN
+  const turn = fen.split(/\s+/)[1]
+  expect(turn, `${label} FEN turn`).toMatch(/^[wb]$/)
+  expect(moves[0].side, `${label} first move side vs FEN turn`).toBe(turn === 'w' ? 'red' : 'black')
+}
+
 function replayLine(lesson: RawLesson, line: RawLine): { finalBoard: BoardState; captures: number } {
   const fen = (line.initialFen ?? lesson.initialFen ?? '').trim()
   const board = fen
@@ -101,6 +110,11 @@ describe('lesson catalog data integrity', () => {
         for (let index = 1; index < lineMoves.length; index += 1) {
           expect(lineMoves[index].side).not.toBe(lineMoves[index - 1].side)
         }
+        assertFenTurnMatchesFirstMove(
+          `${lesson.id}/${line.id}`,
+          line.initialFen ?? lesson.initialFen,
+          lineMoves,
+        )
         const { finalBoard, captures } = replayLine(lesson, line)
         expect(finalBoard.length).toBeGreaterThanOrEqual(2)
         expect(captures).toBeLessThanOrEqual(lineMoves.length)
@@ -127,6 +141,7 @@ describe('lesson catalog data integrity', () => {
       expect(lineIds.has(line.id)).toBe(false)
       lineIds.add(line.id)
       expect(line.moves?.length).toBeGreaterThan(0)
+      assertFenTurnMatchesFirstMove(`combined/${line.id}`, line.initialFen, line.moves ?? [])
       for (const move of line.moves ?? []) {
         expect(moveIds.has(move.id)).toBe(false)
         moveIds.add(move.id)

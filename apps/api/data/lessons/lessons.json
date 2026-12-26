@@ -213310,7 +213310,7 @@
         }
       ]
     },
-    "initialFen": "3ckab2/4a4/4b4/4p3p/1cpn2p2/3n3R1/1rP1P1P1P/N3B1N2/4AC3/C1BAK4 w - - 0 1"
+    "initialFen": "3ckab2/4a4/4b4/4p3p/1cpn2p2/3n3R1/1rP1P1P1P/N3B1N2/4AC3/C1BAK4 b - - 0 1"
   },
   {
     "id": "ffc60475-b5f3-5f26-b13e-e1f43e7b26fd",
@@ -215143,7 +215143,7 @@
         }
       ]
     },
-    "initialFen": "rnbakab2/5r3/6n2/p1p1p3p/6p2/1R7/P1P1c1P1P/N1C1C4/4A4/2BAK1BR1 w - - 0 1"
+    "initialFen": "rnbakab2/5r3/6n2/p1p1p3p/6p2/1R7/P1P1c1P1P/N1C1C4/4A4/2BAK1BR1 b - - 0 1"
   },
   {
     "id": "77b7a475-229c-5d93-8687-4805c86e7fbf",
@@ -218081,7 +218081,7 @@
         }
       ]
     },
-    "initialFen": "4kab2/2R1aP3/2n1b4/p1p1p3p/4n4/2P6/Pc4r1P/2N1BC3/4A4/4KAB2 w - - 0 1"
+    "initialFen": "4kab2/2R1aP3/2n1b4/p1p1p3p/4n4/2P6/Pc4r1P/2N1BC3/4A4/4KAB2 b - - 0 1"
   },
   {
     "id": "539efd59-1047-5e00-ab90-977a23bd25a4",
@@ -219992,7 +219992,7 @@
         }
       ]
     },
-    "initialFen": "C3kab2/n3a4/4b1C2/p1p2P2p/9/P1P3r2/2r4cP/3RB4/4A4/1RB1KA3 w - - 0 1"
+    "initialFen": "C3kab2/n3a4/4b1C2/p1p2P2p/9/P1P3r2/2r4cP/3RB4/4A4/1RB1KA3 b - - 0 1"
   },
   {
     "id": "297e913a-7210-5e5d-8ed7-75e588da7a36",
@@ -221552,7 +221552,7 @@
         }
       ]
     },
-    "initialFen": "4k1b2/4a4/4b4/p7p/9/9/P3N1p1P/2N6/1cn1A1Cn1/2BA1KB2 w - - 0 1"
+    "initialFen": "4k1b2/4a4/4b4/p7p/9/9/P3N1p1P/2N6/1cn1A1Cn1/2BA1KB2 b - - 0 1"
   },
   {
     "id": "c6851d05-ad82-5125-9efd-aa48cd40bbc1",
@@ -222189,7 +222189,7 @@
         }
       ]
     },
-    "initialFen": "3ak1b2/1R2a4/2c1b1n2/p7p/4p4/6pr1/P3P1PcP/2r1CCN2/4A2R1/3AK1B2 w - - 0 1"
+    "initialFen": "3ak1b2/1R2a4/2c1b1n2/p7p/4p4/6pr1/P3P1PcP/2r1CCN2/4A2R1/3AK1B2 b - - 0 1"
   },
   {
     "id": "08143fa7-8e88-5335-b0d8-8405c622d487",
@@ -224529,7 +224529,7 @@
         }
       ]
     },
-    "initialFen": "1rbakab2/9/1cn4c1/p1p1p3p/7n1/9/P1P1P1N1P/N3B1CC1/R8/2BAKA3 w - - 0 1"
+    "initialFen": "1rbakab2/9/1cn4c1/p1p1p3p/7n1/9/P1P1P1N1P/N3B1CC1/R8/2BAKA3 b - - 0 1"
   },
   {
     "id": "3a52ef73-6342-5d3c-a207-37392941e77a",
@@ -225504,7 +225504,7 @@
         }
       ]
     },
-    "initialFen": "4k1b2/4a4/3cb2c1/p3p2Np/2p6/3NRnC2/P3Pr2P/4B4/4A4/2B1KA3 w - - 0 1"
+    "initialFen": "4k1b2/4a4/3cb2c1/p3p2Np/2p6/3NRnC2/P3Pr2P/4B4/4A4/2B1KA3 b - - 0 1"
   },
   {
     "id": "0918709e-8553-58b8-b556-b2271e14e568",
@@ -226440,7 +226440,7 @@
         }
       ]
     },
-    "initialFen": "r1baka1r1/4c4/2nCb4/5C1cp/2p2np2/pN5R1/2P1P1P1P/6N2/R8/2BAKAB2 w - - 0 1"
+    "initialFen": "r1baka1r1/4c4/2nCb4/5C1cp/2p2np2/pN5R1/2P1P1P1P/6N2/R8/2BAKAB2 b - - 0 1"
   },
   {
     "id": "5030f00a-2213-539f-804c-74755cff0896",
@@ -227220,7 +227220,7 @@
         }
       ]
     },
-    "initialFen": "4kCb2/2n1a3c/4b4/p1p4r1/3R2n2/P4RPp1/2P5c/N1C1B3N/1r2A4/2B1KA3 w - - 0 1"
+    "initialFen": "4kCb2/2n1a3c/4b4/p1p4r1/3R2n2/P4RPp1/2P5c/N1C1B3N/1r2A4/2B1KA3 b - - 0 1"
   },
   {
     "id": "4500da4b-fefa-52d2-9702-f41b42b6ce93",
@@ -228845,7 +228845,7 @@
         }
       ]
     },
-    "initialFen": "4kab2/4a4/2n1b4/p1p1p3p/1cP2n3/PN4B1r/4P1cR1/2CCB1N2/9/3AKA3 w - - 0 1"
+    "initialFen": "4kab2/4a4/2n1b4/p1p1p3p/1cP2n3/PN4B1r/4P1cR1/2CCB1N2/9/3AKA3 b - - 0 1"
   },
   {
     "id": "efce456f-a446-54ae-9cdb-276c48053882",
@@ -229196,7 +229196,7 @@
         }
       ]
     },
-    "initialFen": "4kab2/4a4/3cb3c/2n1pP2p/p8/1r7/P3P2CP/2p1B1N2/4A4/R2CKAB2 w - - 0 1"
+    "initialFen": "4kab2/4a4/3cb3c/2n1pP2p/p8/1r7/P3P2CP/2p1B1N2/4A4/R2CKAB2 b - - 0 1"
   },
   {
     "id": "d4ac753f-4a56-5358-84bb-fa81df0d86de",
@@ -231783,7 +231783,7 @@
         }
       ]
     },
-    "initialFen": "4ka3/4a4/4b4/p3p3p/2p2P3/3rc4/n1P2R3/1C2B1C2/4A2r1/2BAK1R2 w - - 0 1"
+    "initialFen": "4ka3/4a4/4b4/p3p3p/2p2P3/3rc4/n1P2R3/1C2B1C2/4A2r1/2BAK1R2 b - - 0 1"
   },
   {
     "id": "970b10bb-3f8f-5b34-8167-b34c3bb99862",
@@ -233174,7 +233174,7 @@
         }
       ]
     },
-    "initialFen": "1r1ak1br1/4a4/2c1b1n2/p5p1p/1n2CN3/3p2PN1/P6cP/B7C/3R5/3AKABR1 w - - 0 1"
+    "initialFen": "1r1ak1br1/4a4/2c1b1n2/p5p1p/1n2CN3/3p2PN1/P6cP/B7C/3R5/3AKABR1 b - - 0 1"
   },
   {
     "id": "cca67985-0f93-585a-abcb-385abae78d13",
@@ -234357,7 +234357,7 @@
         }
       ]
     },
-    "initialFen": "2rakab2/9/4b1n2/p3p4/2r5p/1R1N2R1c/P3P4/4B1C2/9/3AKAB2 w - - 0 1"
+    "initialFen": "2rakab2/9/4b1n2/p3p4/2r5p/1R1N2R1c/P3P4/4B1C2/9/3AKAB2 b - - 0 1"
   },
   {
     "id": "71b58c61-b52f-5cbf-863b-51d274f11a38",
@@ -237035,7 +237035,7 @@
         }
       ]
     },
-    "initialFen": "2baka3/c8/2n1b1n2/p3p3p/2p3r2/2P2R1N1/P3P3P/2N3C1B/9/2BAKA3 w - - 0 1"
+    "initialFen": "2baka3/c8/2n1b1n2/p3p3p/2p3r2/2P2R1N1/P3P3P/2N3C1B/9/2BAKA3 b - - 0 1"
   },
   {
     "id": "f552262e-117d-5610-9e05-4844d3416eae",
@@ -237919,7 +237919,7 @@
         }
       ]
     },
-    "initialFen": "r3kabr1/4a4/2n1b4/p1p1p3p/6p2/2PN5/Pc2P1c1P/4C4/4NR3/1RBAKAB2 w - - 0 1"
+    "initialFen": "r3kabr1/4a4/2n1b4/p1p1p3p/6p2/2PN5/Pc2P1c1P/4C4/4NR3/1RBAKAB2 b - - 0 1"
   },
   {
     "id": "e812ba80-37ad-550f-9097-9933746e560f",
@@ -240753,7 +240753,7 @@
         }
       ]
     },
-    "initialFen": "4kab2/4a4/2c1b4/8p/3r2p2/2P6/4P3P/R2CB1N1n/9/2BAKA3 w - - 0 1"
+    "initialFen": "4kab2/4a4/2c1b4/8p/3r2p2/2P6/4P3P/R2CB1N1n/9/2BAKA3 b - - 0 1"
   },
   {
     "id": "fd1dcbd7-b18a-5e57-b4ed-89e3c83769b4",
@@ -241325,7 +241325,7 @@
         }
       ]
     },
-    "initialFen": "3ak1b2/4a4/2n1bc3/p1C1p3p/5r1r1/1R4R2/P1P1c3P/N1C1B4/4A4/4KAB2 w - - 0 1"
+    "initialFen": "3ak1b2/4a4/2n1bc3/p1C1p3p/5r1r1/1R4R2/P1P1c3P/N1C1B4/4A4/4KAB2 b - - 0 1"
   },
   {
     "id": "e134776c-bb23-5374-9cd9-6b3a79b083df",
@@ -243223,7 +243223,7 @@
         }
       ]
     },
-    "initialFen": "1r2kab2/4a4/c1ncb1n2/p3p1C2/2p3p2/3R5/P1P1P1P1P/N1C1B1N2/9/2BAKA3 w - - 0 1"
+    "initialFen": "1r2kab2/4a4/c1ncb1n2/p3p1C2/2p3p2/3R5/P1P1P1P1P/N1C1B1N2/9/2BAKA3 b - - 0 1"
   },
   {
     "id": "9e37368a-595f-5d26-ae29-2364b63ca8de",
@@ -445407,7 +445407,7 @@
         }
       ]
     },
-    "initialFen": "r1bakab2/4n4/4c4/p1C1R3p/6p2/2P6/P3P1P1c/N8/4N1r2/1RBAKAB2 w - - 0 1"
+    "initialFen": "r1bakab2/4n4/4c4/p1C1R3p/6p2/2P6/P3P1P1c/N8/4N1r2/1RBAKAB2 b - - 0 1"
   },
   {
     "id": "90d86f21-8e7c-5f4c-a312-f79a926aaa71",
@@ -446226,7 +446226,7 @@
         }
       ]
     },
-    "initialFen": "2bakr3/4a4/n3b1c2/p3R3p/6p2/P6R1/2cNP1n1P/3CB1N2/1rC1A4/2BAK4 w - - 0 1"
+    "initialFen": "2bakr3/4a4/n3b1c2/p3R3p/6p2/P6R1/2cNP1n1P/3CB1N2/1rC1A4/2BAK4 b - - 0 1"
   },
   {
     "id": "66d3e3ec-1d54-599c-a4a6-3d2818dd3128",
@@ -448163,7 +448163,7 @@
         }
       ]
     },
-    "initialFen": "3ckab2/4a4/4b4/4p3p/1cpn2p2/3n3R1/1rP1P1P1P/N3B1N2/4AC3/C1BAK4 w - - 0 1"
+    "initialFen": "3ckab2/4a4/4b4/4p3p/1cpn2p2/3n3R1/1rP1P1P1P/N3B1N2/4AC3/C1BAK4 b - - 0 1"
   },
   {
     "id": "daf4fb1e-1ec7-55c1-92dc-f92469748644",
@@ -449996,7 +449996,7 @@
         }
       ]
     },
-    "initialFen": "rnbakab2/5r3/6n2/p1p1p3p/6p2/1R7/P1P1c1P1P/N1C1C4/4A4/2BAK1BR1 w - - 0 1"
+    "initialFen": "rnbakab2/5r3/6n2/p1p1p3p/6p2/1R7/P1P1c1P1P/N1C1C4/4A4/2BAK1BR1 b - - 0 1"
   },
   {
     "id": "75a703a8-b6ea-57bd-8cd6-90e20a6aec03",
@@ -452934,7 +452934,7 @@
         }
       ]
     },
-    "initialFen": "4kab2/2R1aP3/2n1b4/p1p1p3p/4n4/2P6/Pc4r1P/2N1BC3/4A4/4KAB2 w - - 0 1"
+    "initialFen": "4kab2/2R1aP3/2n1b4/p1p1p3p/4n4/2P6/Pc4r1P/2N1BC3/4A4/4KAB2 b - - 0 1"
   },
   {
     "id": "e2de2f8e-996b-59c0-b119-12381e525d6b",
@@ -454845,7 +454845,7 @@
         }
       ]
     },
-    "initialFen": "C3kab2/n3a4/4b1C2/p1p2P2p/9/P1P3r2/2r4cP/3RB4/4A4/1RB1KA3 w - - 0 1"
+    "initialFen": "C3kab2/n3a4/4b1C2/p1p2P2p/9/P1P3r2/2r4cP/3RB4/4A4/1RB1KA3 b - - 0 1"
   },
   {
     "id": "af84730a-dd4b-567b-8d1d-a9826df52488",
@@ -456405,7 +456405,7 @@
         }
       ]
     },
-    "initialFen": "4k1b2/4a4/4b4/p7p/9/9/P3N1p1P/2N6/1cn1A1Cn1/2BA1KB2 w - - 0 1"
+    "initialFen": "4k1b2/4a4/4b4/p7p/9/9/P3N1p1P/2N6/1cn1A1Cn1/2BA1KB2 b - - 0 1"
   },
   {
     "id": "88ddac21-b949-5dbb-ab24-a57feced75a1",
@@ -457042,7 +457042,7 @@
         }
       ]
     },
-    "initialFen": "3ak1b2/1R2a4/2c1b1n2/p7p/4p4/6pr1/P3P1PcP/2r1CCN2/4A2R1/3AK1B2 w - - 0 1"
+    "initialFen": "3ak1b2/1R2a4/2c1b1n2/p7p/4p4/6pr1/P3P1PcP/2r1CCN2/4A2R1/3AK1B2 b - - 0 1"
   },
   {
     "id": "5bebcc04-bbe8-59b0-b340-131b24795920",
@@ -459382,7 +459382,7 @@
         }
       ]
     },
-    "initialFen": "1rbakab2/9/1cn4c1/p1p1p3p/7n1/9/P1P1P1N1P/N3B1CC1/R8/2BAKA3 w - - 0 1"
+    "initialFen": "1rbakab2/9/1cn4c1/p1p1p3p/7n1/9/P1P1P1N1P/N3B1CC1/R8/2BAKA3 b - - 0 1"
   },
   {
     "id": "4e449f19-533b-55a0-8902-39a049a03577",
@@ -460357,7 +460357,7 @@
         }
       ]
     },
-    "initialFen": "4k1b2/4a4/3cb2c1/p3p2Np/2p6/3NRnC2/P3Pr2P/4B4/4A4/2B1KA3 w - - 0 1"
+    "initialFen": "4k1b2/4a4/3cb2c1/p3p2Np/2p6/3NRnC2/P3Pr2P/4B4/4A4/2B1KA3 b - - 0 1"
   },
   {
     "id": "28fb9d18-3e48-5522-bb2a-914f937284b9",
@@ -461293,7 +461293,7 @@
         }
       ]
     },
-    "initialFen": "r1baka1r1/4c4/2nCb4/5C1cp/2p2np2/pN5R1/2P1P1P1P/6N2/R8/2BAKAB2 w - - 0 1"
+    "initialFen": "r1baka1r1/4c4/2nCb4/5C1cp/2p2np2/pN5R1/2P1P1P1P/6N2/R8/2BAKAB2 b - - 0 1"
   },
   {
     "id": "40baf0ec-ff28-5777-9aaf-2a7e86686b66",
@@ -462073,7 +462073,7 @@
         }
       ]
     },
-    "initialFen": "4kCb2/2n1a3c/4b4/p1p4r1/3R2n2/P4RPp1/2P5c/N1C1B3N/1r2A4/2B1KA3 w - - 0 1"
+    "initialFen": "4kCb2/2n1a3c/4b4/p1p4r1/3R2n2/P4RPp1/2P5c/N1C1B3N/1r2A4/2B1KA3 b - - 0 1"
   },
   {
     "id": "b4da32f1-2709-5daf-bcd0-1990db527935",
@@ -463698,7 +463698,7 @@
         }
       ]
     },
-    "initialFen": "4kab2/4a4/2n1b4/p1p1p3p/1cP2n3/PN4B1r/4P1cR1/2CCB1N2/9/3AKA3 w - - 0 1"
+    "initialFen": "4kab2/4a4/2n1b4/p1p1p3p/1cP2n3/PN4B1r/4P1cR1/2CCB1N2/9/3AKA3 b - - 0 1"
   },
   {
     "id": "cf79f10e-6bd0-55b4-8829-8ab58b5fb812",
@@ -464049,7 +464049,7 @@
         }
       ]
     },
-    "initialFen": "4kab2/4a4/3cb3c/2n1pP2p/p8/1r7/P3P2CP/2p1B1N2/4A4/R2CKAB2 w - - 0 1"
+    "initialFen": "4kab2/4a4/3cb3c/2n1pP2p/p8/1r7/P3P2CP/2p1B1N2/4A4/R2CKAB2 b - - 0 1"
   },
   {
     "id": "7e35b988-1b90-5169-886f-4cbdeced67ac",
@@ -466636,7 +466636,7 @@
         }
       ]
     },
-    "initialFen": "4ka3/4a4/4b4/p3p3p/2p2P3/3rc4/n1P2R3/1C2B1C2/4A2r1/2BAK1R2 w - - 0 1"
+    "initialFen": "4ka3/4a4/4b4/p3p3p/2p2P3/3rc4/n1P2R3/1C2B1C2/4A2r1/2BAK1R2 b - - 0 1"
   },
   {
     "id": "07d7bdb6-fad6-59f0-99b5-1dc29282d2f1",
@@ -468027,7 +468027,7 @@
         }
       ]
     },
-    "initialFen": "1r1ak1br1/4a4/2c1b1n2/p5p1p/1n2CN3/3p2PN1/P6cP/B7C/3R5/3AKABR1 w - - 0 1"
+    "initialFen": "1r1ak1br1/4a4/2c1b1n2/p5p1p/1n2CN3/3p2PN1/P6cP/B7C/3R5/3AKABR1 b - - 0 1"
   },
   {
     "id": "23918967-62c1-50b9-a008-55923de96593",
@@ -469210,7 +469210,7 @@
         }
       ]
     },
-    "initialFen": "2rakab2/9/4b1n2/p3p4/2r5p/1R1N2R1c/P3P4/4B1C2/9/3AKAB2 w - - 0 1"
+    "initialFen": "2rakab2/9/4b1n2/p3p4/2r5p/1R1N2R1c/P3P4/4B1C2/9/3AKAB2 b - - 0 1"
   },
   {
     "id": "84a21cb1-e291-5dc3-b197-7e51f492edde",
@@ -471888,7 +471888,7 @@
         }
       ]
     },
-    "initialFen": "2baka3/c8/2n1b1n2/p3p3p/2p3r2/2P2R1N1/P3P3P/2N3C1B/9/2BAKA3 w - - 0 1"
+    "initialFen": "2baka3/c8/2n1b1n2/p3p3p/2p3r2/2P2R1N1/P3P3P/2N3C1B/9/2BAKA3 b - - 0 1"
   },
   {
     "id": "de056f5e-4a90-5404-9594-88b332e5bb42",
@@ -472772,7 +472772,7 @@
         }
       ]
     },
-    "initialFen": "r3kabr1/4a4/2n1b4/p1p1p3p/6p2/2PN5/Pc2P1c1P/4C4/4NR3/1RBAKAB2 w - - 0 1"
+    "initialFen": "r3kabr1/4a4/2n1b4/p1p1p3p/6p2/2PN5/Pc2P1c1P/4C4/4NR3/1RBAKAB2 b - - 0 1"
   },
   {
     "id": "0f4a0c48-108e-5b93-b371-55d69adfdd89",
@@ -475606,7 +475606,7 @@
         }
       ]
     },
-    "initialFen": "4kab2/4a4/2c1b4/8p/3r2p2/2P6/4P3P/R2CB1N1n/9/2BAKA3 w - - 0 1"
+    "initialFen": "4kab2/4a4/2c1b4/8p/3r2p2/2P6/4P3P/R2CB1N1n/9/2BAKA3 b - - 0 1"
   },
   {
     "id": "551860ab-d03c-5414-88ff-a42d8eeaf782",
@@ -476178,7 +476178,7 @@
         }
       ]
     },
-    "initialFen": "3ak1b2/4a4/2n1bc3/p1C1p3p/5r1r1/1R4R2/P1P1c3P/N1C1B4/4A4/4KAB2 w - - 0 1"
+    "initialFen": "3ak1b2/4a4/2n1bc3/p1C1p3p/5r1r1/1R4R2/P1P1c3P/N1C1B4/4A4/4KAB2 b - - 0 1"
   },
   {
     "id": "2f0b669f-8c1c-5349-8b83-8554340027f8",
@@ -478076,7 +478076,7 @@
         }
       ]
     },
-    "initialFen": "1r2kab2/4a4/c1ncb1n2/p3p1C2/2p3p2/3R5/P1P1P1P1P/N1C1B1N2/9/2BAKA3 w - - 0 1"
+    "initialFen": "1r2kab2/4a4/c1ncb1n2/p3p1C2/2p3p2/3R5/P1P1P1P1P/N1C1B1N2/9/2BAKA3 b - - 0 1"
   },
   {
     "id": "77d8add0-abee-591e-8e80-0be1d26ee323",

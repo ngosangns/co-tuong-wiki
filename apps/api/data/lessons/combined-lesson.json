@@ -208973,7 +208973,7 @@
           "comment": "Đen đưa Xe vào vị trí cơ động để phối hợp với Mã Pháo; trọng tâm nằm ở cánh trái. Sau nước này, thế phối hợp giữa các quân trở nên rõ ràng hơn"
         }
       ],
-      "initialFen": "3ckab2/4a4/4b4/4p3p/1cpn2p2/3n3R1/1rP1P1P1P/N3B1N2/4AC3/C1BAK4 w - - 0 1"
+      "initialFen": "3ckab2/4a4/4b4/4p3p/1cpn2p2/3n3R1/1rP1P1P1P/N3B1N2/4AC3/C1BAK4 b - - 0 1"
     },
     {
       "id": "d2928325-f40d-5980-8a83-03152d4f0171",
@@ -210692,7 +210692,7 @@
           "comment": "Đen dùng Xe giữ nhịp chủ động và chuẩn bị ép cánh; trọng tâm nằm ở khu vực trung tâm, mục tiêu là gây áp lực sát cung. Điểm chính là giữ nhịp, tránh tham quân khi thế chưa đủ chắc"
         }
       ],
-      "initialFen": "rnbakab2/5r3/6n2/p1p1p3p/6p2/1R7/P1P1c1P1P/N1C1C4/4A4/2BAK1BR1 w - - 0 1"
+      "initialFen": "rnbakab2/5r3/6n2/p1p1p3p/6p2/1R7/P1P1c1P1P/N1C1C4/4A4/2BAK1BR1 b - - 0 1"
     },
     {
       "id": "c04f9298-5b44-5bca-9bd6-4a36818d597a",
@@ -213478,7 +213478,7 @@
           "comment": "Đen dùng Pháo giữ thế uy hiếp trung cung; trọng tâm nằm ở khu vực trung tâm. Đây là nước đặt nền cho kế hoạch ép tuyến ở những nhịp sau"
         }
       ],
-      "initialFen": "4kab2/2R1aP3/2n1b4/p1p1p3p/4n4/2P6/Pc4r1P/2N1BC3/4A4/4KAB2 w - - 0 1"
+      "initialFen": "4kab2/2R1aP3/2n1b4/p1p1p3p/4n4/2P6/Pc4r1P/2N1BC3/4A4/4KAB2 b - - 0 1"
     },
     {
       "id": "ecd27cbb-c7c0-5949-a723-1f70244f8b6f",
@@ -215275,7 +215275,7 @@
           "comment": "Đen ăn Tốt đúng thời điểm, buộc đối phương phải ứng phó bị động; trọng tâm nằm ở cánh trái. Đây là nước đặt nền cho kế hoạch ép tuyến ở những nhịp sau"
         }
       ],
-      "initialFen": "C3kab2/n3a4/4b1C2/p1p2P2p/9/P1P3r2/2r4cP/3RB4/4A4/1RB1KA3 w - - 0 1"
+      "initialFen": "C3kab2/n3a4/4b1C2/p1p2P2p/9/P1P3r2/2r4cP/3RB4/4A4/1RB1KA3 b - - 0 1"
     },
     {
       "id": "682de13d-5965-549e-b05e-a10442c5fc6e",
@@ -216740,7 +216740,7 @@
           "comment": "Đen điều Mã tạo điểm tựa cho thế công kế tiếp. Sau nước này, thế phối hợp giữa các quân trở nên rõ ràng hơn"
         }
       ],
-      "initialFen": "4k1b2/4a4/4b4/p7p/9/9/P3N1p1P/2N6/1cn1A1Cn1/2BA1KB2 w - - 0 1"
+      "initialFen": "4k1b2/4a4/4b4/p7p/9/9/P3N1p1P/2N6/1cn1A1Cn1/2BA1KB2 b - - 0 1"
     },
     {
       "id": "122228c7-1500-5519-af03-0a5cb23a08e4",
@@ -217320,7 +217320,7 @@
           "comment": "Đen Tốt bắt Mã, phá mắt xích phòng thủ quan trọng; Tốt đã qua hà nên sức uy hiếp tăng rõ. Ý đồ là gom lực vào điểm yếu thay vì đổi quân vội vàng"
         }
       ],
-      "initialFen": "3ak1b2/1R2a4/2c1b1n2/p7p/4p4/6pr1/P3P1PcP/2r1CCN2/4A2R1/3AK1B2 w - - 0 1"
+      "initialFen": "3ak1b2/1R2a4/2c1b1n2/p7p/4p4/6pr1/P3P1PcP/2r1CCN2/4A2R1/3AK1B2 b - - 0 1"
     },
     {
       "id": "9513ae5d-8396-55d6-a2b1-1f10cc113fe4",
@@ -219527,7 +219527,7 @@
           "comment": "Đen Xe bắt Mã, phá mắt xích phòng thủ quan trọng; trọng tâm nằm ở cánh trái. Điểm chính là giữ nhịp, tránh tham quân khi thế chưa đủ chắc"
         }
       ],
-      "initialFen": "1rbakab2/9/1cn4c1/p1p1p3p/7n1/9/P1P1P1N1P/N3B1CC1/R8/2BAKA3 w - - 0 1"
+      "initialFen": "1rbakab2/9/1cn4c1/p1p1p3p/7n1/9/P1P1P1N1P/N3B1CC1/R8/2BAKA3 b - - 0 1"
     },
     {
       "id": "9992ffeb-22a1-5a9e-8049-b9518142b56b",
@@ -220445,7 +220445,7 @@
           "comment": "Đen dùng Xe giữ nhịp chủ động và chuẩn bị ép cánh; trọng tâm nằm ở cánh trái. Sau nước này, thế phối hợp giữa các quân trở nên rõ ràng hơn"
         }
       ],
-      "initialFen": "4k1b2/4a4/3cb2c1/p3p2Np/2p6/3NRnC2/P3Pr2P/4B4/4A4/2B1KA3 w - - 0 1"
+      "initialFen": "4k1b2/4a4/3cb2c1/p3p2Np/2p6/3NRnC2/P3Pr2P/4B4/4A4/2B1KA3 b - - 0 1"
     },
     {
       "id": "4a960fda-e0b4-5cb4-abd7-62aca7b635a6",
@@ -221343,7 +221343,7 @@
           "comment": "Đen điều Mã tạo điểm tựa cho thế công kế tiếp. Điểm chính là giữ nhịp, tránh tham quân khi thế chưa đủ chắc"
         }
       ],
-      "initialFen": "r1baka1r1/4c4/2nCb4/5C1cp/2p2np2/pN5R1/2P1P1P1P/6N2/R8/2BAKAB2 w - - 0 1"
+      "initialFen": "r1baka1r1/4c4/2nCb4/5C1cp/2p2np2/pN5R1/2P1P1P1P/6N2/R8/2BAKAB2 b - - 0 1"
     },
     {
       "id": "6c9941cc-f589-53cc-94a9-d2ddce1a12bd",
@@ -222066,7 +222066,7 @@
           "comment": "Đen giữ Pháo ở vị trí có ngòi, tránh đổi quân bất lợi; trọng tâm nằm ở trung lộ. Sau nước này, thế phối hợp giữa các quân trở nên rõ ràng hơn"
         }
       ],
-      "initialFen": "4kCb2/2n1a3c/4b4/p1p4r1/3R2n2/P4RPp1/2P5c/N1C1B3N/1r2A4/2B1KA3 w - - 0 1"
+      "initialFen": "4kCb2/2n1a3c/4b4/p1p4r1/3R2n2/P4RPp1/2P5c/N1C1B3N/1r2A4/2B1KA3 b - - 0 1"
     },
     {
       "id": "7b21b86f-7776-50d3-82b4-52c7b2e553ff",
@@ -223615,7 +223615,7 @@
           "comment": "Đen dùng Mã che chắn cung và chờ cơ phản kích. Đây là nước đặt nền cho kế hoạch ép tuyến ở những nhịp sau"
         }
       ],
-      "initialFen": "4kab2/4a4/2n1b4/p1p1p3p/1cP2n3/PN4B1r/4P1cR1/2CCB1N2/9/3AKA3 w - - 0 1"
+      "initialFen": "4kab2/4a4/2n1b4/p1p1p3p/1cP2n3/PN4B1r/4P1cR1/2CCB1N2/9/3AKA3 b - - 0 1"
     },
     {
       "id": "9a24280c-1ed0-5f7d-ab2a-ab4839bc38a7",
@@ -223928,7 +223928,7 @@
           "comment": "Đen giữ Pháo ở vị trí có ngòi, tránh đổi quân bất lợi; trọng tâm nằm ở cánh trái. Nước này giữ liên kết quân và không cho đối phương dễ phản tiên"
         }
       ],
-      "initialFen": "4kab2/4a4/3cb3c/2n1pP2p/p8/1r7/P3P2CP/2p1B1N2/4A4/R2CKAB2 w - - 0 1"
+      "initialFen": "4kab2/4a4/3cb3c/2n1pP2p/p8/1r7/P3P2CP/2p1B1N2/4A4/R2CKAB2 b - - 0 1"
     },
     {
       "id": "9503a990-6ef1-528a-86be-a4a0782cd8e3",
@@ -226344,7 +226344,7 @@
           "comment": "Đỏ đặt Xe lên trục quan trọng, buộc đối phương thu hẹp thế; trọng tâm nằm ở trung lộ. Nước này giữ liên kết quân và không cho đối phương dễ phản tiên"
         }
       ],
-      "initialFen": "4ka3/4a4/4b4/p3p3p/2p2P3/3rc4/n1P2R3/1C2B1C2/4A2r1/2BAK1R2 w - - 0 1"
+      "initialFen": "4ka3/4a4/4b4/p3p3p/2p2P3/3rc4/n1P2R3/1C2B1C2/4A2r1/2BAK1R2 b - - 0 1"
     },
     {
       "id": "554a2445-c5ad-5b7b-99f8-b192afa6d611",
@@ -227640,7 +227640,7 @@
           "comment": "Đen ăn Pháo đúng thời điểm, buộc đối phương phải ứng phó bị động; trọng tâm nằm ở khu vực trung tâm, mục tiêu là gây áp lực sát cung. Ý đồ là gom lực vào điểm yếu thay vì đổi quân vội vàng"
         }
       ],
-      "initialFen": "1r1ak1br1/4a4/2c1b1n2/p5p1p/1n2CN3/3p2PN1/P6cP/B7C/3R5/3AKABR1 w - - 0 1"
+      "initialFen": "1r1ak1br1/4a4/2c1b1n2/p5p1p/1n2CN3/3p2PN1/P6cP/B7C/3R5/3AKABR1 b - - 0 1"
     },
     {
       "id": "9064286a-afc6-5b92-8686-221e207816ec",
@@ -228766,7 +228766,7 @@
           "comment": "Đen ăn Mã đúng thời điểm, buộc đối phương phải ứng phó bị động; trọng tâm nằm ở khu vực trung tâm. Sau nước này, thế phối hợp giữa các quân trở nên rõ ràng hơn"
         }
       ],
-      "initialFen": "2rakab2/9/4b1n2/p3p4/2r5p/1R1N2R1c/P3P4/4B1C2/9/3AKAB2 w - - 0 1"
+      "initialFen": "2rakab2/9/4b1n2/p3p4/2r5p/1R1N2R1c/P3P4/4B1C2/9/3AKAB2 b - - 0 1"
     },
     {
       "id": "75b77431-2fdb-5a9c-b368-18b95d8b0cbb",
@@ -231292,7 +231292,7 @@
           "comment": "Đen dùng Mã che chắn cung và chờ cơ phản kích; mục tiêu là gây áp lực sát cung. Sau nước này, thế phối hợp giữa các quân trở nên rõ ràng hơn"
         }
       ],
-      "initialFen": "2baka3/c8/2n1b1n2/p3p3p/2p3r2/2P2R1N1/P3P3P/2N3C1B/9/2BAKA3 w - - 0 1"
+      "initialFen": "2baka3/c8/2n1b1n2/p3p3p/2p3r2/2P2R1N1/P3P3P/2N3C1B/9/2BAKA3 b - - 0 1"
     },
     {
       "id": "2e60bd56-6191-5d1d-a69c-c899b89c311b",
@@ -232138,7 +232138,7 @@
           "comment": "Đen giữ Pháo ở vị trí có ngòi, tránh đổi quân bất lợi; trọng tâm nằm ở cánh trái. Đây là nước đặt nền cho kế hoạch ép tuyến ở những nhịp sau"
         }
       ],
-      "initialFen": "r3kabr1/4a4/2n1b4/p1p1p3p/6p2/2PN5/Pc2P1c1P/4C4/4NR3/1RBAKAB2 w - - 0 1"
+      "initialFen": "r3kabr1/4a4/2n1b4/p1p1p3p/6p2/2PN5/Pc2P1c1P/4C4/4NR3/1RBAKAB2 b - - 0 1"
     },
     {
       "id": "0186ecad-8914-53a2-a7ce-de8d5c0dcd69",
@@ -234801,7 +234801,7 @@
           "comment": "Đen Tốt giữ nhịp nhỏ nhưng làm rộng đường triển khai; Tốt đã qua hà nên sức uy hiếp tăng rõ. Điểm chính là giữ nhịp, tránh tham quân khi thế chưa đủ chắc"
         }
       ],
-      "initialFen": "4kab2/4a4/2c1b4/8p/3r2p2/2P6/4P3P/R2CB1N1n/9/2BAKA3 w - - 0 1"
+      "initialFen": "4kab2/4a4/2c1b4/8p/3r2p2/2P6/4P3P/R2CB1N1n/9/2BAKA3 b - - 0 1"
     },
     {
       "id": "5d96a2b4-9975-5553-9a16-ef477e1f6664",
@@ -235335,7 +235335,7 @@
           "comment": "Đen đưa Xe vào vị trí cơ động để phối hợp với Mã Pháo; trọng tâm nằm ở trung lộ, mục tiêu là gây áp lực sát cung. Điểm chính là giữ nhịp, tránh tham quân khi thế chưa đủ chắc"
         }
       ],
-      "initialFen": "3ak1b2/4a4/2n1bc3/p1C1p3p/5r1r1/1R4R2/P1P1c3P/N1C1B4/4A4/4KAB2 w - - 0 1"
+      "initialFen": "3ak1b2/4a4/2n1bc3/p1C1p3p/5r1r1/1R4R2/P1P1c3P/N1C1B4/4A4/4KAB2 b - - 0 1"
     },
     {
       "id": "67d9b1d8-151f-5798-bce1-e830c179aad7",
@@ -237138,7 +237138,7 @@
           "comment": "Đen dùng Mã che chắn cung và chờ cơ phản kích; mục tiêu là gây áp lực sát cung. Ý đồ là gom lực vào điểm yếu thay vì đổi quân vội vàng"
         }
       ],
-      "initialFen": "1r2kab2/4a4/c1ncb1n2/p3p1C2/2p3p2/3R5/P1P1P1P1P/N1C1B1N2/9/2BAKA3 w - - 0 1"
+      "initialFen": "1r2kab2/4a4/c1ncb1n2/p3p1C2/2p3p2/3R5/P1P1P1P1P/N1C1B1N2/9/2BAKA3 b - - 0 1"
     },
     {
       "id": "5fa11c55-cfb8-5731-9ea7-be7453a00977",
@@ -431855,7 +431855,7 @@
           "comment": "Đen đưa Xe vào vị trí cơ động để phối hợp với Mã Pháo; trọng tâm nằm ở khu vực trung tâm. Điểm chính là giữ nhịp, tránh tham quân khi thế chưa đủ chắc"
         }
       ],
-      "initialFen": "r1bakab2/4n4/4c4/p1C1R3p/6p2/2P6/P3P1P1c/N8/4N1r2/1RBAKAB2 w - - 0 1"
+      "initialFen": "r1bakab2/4n4/4c4/p1C1R3p/6p2/2P6/P3P1P1c/N8/4N1r2/1RBAKAB2 b - - 0 1"
     },
     {
       "id": "d7bdb312-6b7d-5ce7-8dfb-93dcf0a15755",
@@ -432617,7 +432617,7 @@
           "comment": "Đen dùng Pháo giữ thế uy hiếp trung cung; trọng tâm nằm ở trung lộ, mục tiêu là gây áp lực sát cung. Sau nước này, thế phối hợp giữa các quân trở nên rõ ràng hơn"
         }
       ],
-      "initialFen": "2bakr3/4a4/n3b1c2/p3R3p/6p2/P6R1/2cNP1n1P/3CB1N2/1rC1A4/2BAK4 w - - 0 1"
+      "initialFen": "2bakr3/4a4/n3b1c2/p3R3p/6p2/P6R1/2cNP1n1P/3CB1N2/1rC1A4/2BAK4 b - - 0 1"
     },
     {
       "id": "30513089-75eb-5056-a572-3c4eeef54f95",
@@ -434421,7 +434421,7 @@
           "comment": "Đen đưa Xe vào vị trí cơ động để phối hợp với Mã Pháo; trọng tâm nằm ở cánh trái. Sau nước này, thế phối hợp giữa các quân trở nên rõ ràng hơn"
         }
       ],
-      "initialFen": "3ckab2/4a4/4b4/4p3p/1cpn2p2/3n3R1/1rP1P1P1P/N3B1N2/4AC3/C1BAK4 w - - 0 1"
+      "initialFen": "3ckab2/4a4/4b4/4p3p/1cpn2p2/3n3R1/1rP1P1P1P/N3B1N2/4AC3/C1BAK4 b - - 0 1"
     },
     {
       "id": "b00b23e6-8333-5f74-845e-0cd518d88c8e",
@@ -436140,7 +436140,7 @@
           "comment": "Đen dùng Xe giữ nhịp chủ động và chuẩn bị ép cánh; trọng tâm nằm ở khu vực trung tâm, mục tiêu là gây áp lực sát cung. Điểm chính là giữ nhịp, tránh tham quân khi thế chưa đủ chắc"
         }
       ],
-      "initialFen": "rnbakab2/5r3/6n2/p1p1p3p/6p2/1R7/P1P1c1P1P/N1C1C4/4A4/2BAK1BR1 w - - 0 1"
+      "initialFen": "rnbakab2/5r3/6n2/p1p1p3p/6p2/1R7/P1P1c1P1P/N1C1C4/4A4/2BAK1BR1 b - - 0 1"
     },
     {
       "id": "b0e8df01-606c-508c-8ea9-7f977f443108",
@@ -438926,7 +438926,7 @@
           "comment": "Đen dùng Pháo giữ thế uy hiếp trung cung; trọng tâm nằm ở khu vực trung tâm. Đây là nước đặt nền cho kế hoạch ép tuyến ở những nhịp sau"
         }
       ],
-      "initialFen": "4kab2/2R1aP3/2n1b4/p1p1p3p/4n4/2P6/Pc4r1P/2N1BC3/4A4/4KAB2 w - - 0 1"
+      "initialFen": "4kab2/2R1aP3/2n1b4/p1p1p3p/4n4/2P6/Pc4r1P/2N1BC3/4A4/4KAB2 b - - 0 1"
     },
     {
       "id": "4bcf934b-f9e4-54b7-bb94-743e9bfbb900",
@@ -440723,7 +440723,7 @@
           "comment": "Đen ăn Tốt đúng thời điểm, buộc đối phương phải ứng phó bị động; trọng tâm nằm ở cánh trái. Đây là nước đặt nền cho kế hoạch ép tuyến ở những nhịp sau"
         }
       ],
-      "initialFen": "C3kab2/n3a4/4b1C2/p1p2P2p/9/P1P3r2/2r4cP/3RB4/4A4/1RB1KA3 w - - 0 1"
+      "initialFen": "C3kab2/n3a4/4b1C2/p1p2P2p/9/P1P3r2/2r4cP/3RB4/4A4/1RB1KA3 b - - 0 1"
     },
     {
       "id": "a1cd1fcd-4559-59b7-9119-d95e1877ce47",
@@ -442188,7 +442188,7 @@
           "comment": "Đen điều Mã tạo điểm tựa cho thế công kế tiếp. Sau nước này, thế phối hợp giữa các quân trở nên rõ ràng hơn"
         }
       ],
-      "initialFen": "4k1b2/4a4/4b4/p7p/9/9/P3N1p1P/2N6/1cn1A1Cn1/2BA1KB2 w - - 0 1"
+      "initialFen": "4k1b2/4a4/4b4/p7p/9/9/P3N1p1P/2N6/1cn1A1Cn1/2BA1KB2 b - - 0 1"
     },
     {
       "id": "7ad6de15-d19e-51b3-a741-6aefee13ef74",
@@ -442768,7 +442768,7 @@
           "comment": "Đen Tốt bắt Mã, phá mắt xích phòng thủ quan trọng; Tốt đã qua hà nên sức uy hiếp tăng rõ. Ý đồ là gom lực vào điểm yếu thay vì đổi quân vội vàng"
         }
       ],
-      "initialFen": "3ak1b2/1R2a4/2c1b1n2/p7p/4p4/6pr1/P3P1PcP/2r1CCN2/4A2R1/3AK1B2 w - - 0 1"
+      "initialFen": "3ak1b2/1R2a4/2c1b1n2/p7p/4p4/6pr1/P3P1PcP/2r1CCN2/4A2R1/3AK1B2 b - - 0 1"
     },
     {
       "id": "476a1697-fd60-5f45-a577-8cf0d4fbceab",
@@ -444975,7 +444975,7 @@
           "comment": "Đen Xe bắt Mã, phá mắt xích phòng thủ quan trọng; trọng tâm nằm ở cánh trái. Điểm chính là giữ nhịp, tránh tham quân khi thế chưa đủ chắc"
         }
       ],
-      "initialFen": "1rbakab2/9/1cn4c1/p1p1p3p/7n1/9/P1P1P1N1P/N3B1CC1/R8/2BAKA3 w - - 0 1"
+      "initialFen": "1rbakab2/9/1cn4c1/p1p1p3p/7n1/9/P1P1P1N1P/N3B1CC1/R8/2BAKA3 b - - 0 1"
     },
     {
       "id": "90d61596-7a5c-522d-a40a-39155fb368db",
@@ -445893,7 +445893,7 @@
           "comment": "Đen dùng Xe giữ nhịp chủ động và chuẩn bị ép cánh; trọng tâm nằm ở cánh trái. Sau nước này, thế phối hợp giữa các quân trở nên rõ ràng hơn"
         }
       ],
-      "initialFen": "4k1b2/4a4/3cb2c1/p3p2Np/2p6/3NRnC2/P3Pr2P/4B4/4A4/2B1KA3 w - - 0 1"
+      "initialFen": "4k1b2/4a4/3cb2c1/p3p2Np/2p6/3NRnC2/P3Pr2P/4B4/4A4/2B1KA3 b - - 0 1"
     },
     {
       "id": "a6228d3c-7b1e-55df-b55a-beb7b22e5b17",
@@ -446791,7 +446791,7 @@
           "comment": "Đen điều Mã tạo điểm tựa cho thế công kế tiếp. Điểm chính là giữ nhịp, tránh tham quân khi thế chưa đủ chắc"
         }
       ],
-      "initialFen": "r1baka1r1/4c4/2nCb4/5C1cp/2p2np2/pN5R1/2P1P1P1P/6N2/R8/2BAKAB2 w - - 0 1"
+      "initialFen": "r1baka1r1/4c4/2nCb4/5C1cp/2p2np2/pN5R1/2P1P1P1P/6N2/R8/2BAKAB2 b - - 0 1"
     },
     {
       "id": "abf0dc46-adb1-519b-a24f-9a0860f317ea",
@@ -447514,7 +447514,7 @@
           "comment": "Đen giữ Pháo ở vị trí có ngòi, tránh đổi quân bất lợi; trọng tâm nằm ở trung lộ. Sau nước này, thế phối hợp giữa các quân trở nên rõ ràng hơn"
         }
       ],
-      "initialFen": "4kCb2/2n1a3c/4b4/p1p4r1/3R2n2/P4RPp1/2P5c/N1C1B3N/1r2A4/2B1KA3 w - - 0 1"
+      "initialFen": "4kCb2/2n1a3c/4b4/p1p4r1/3R2n2/P4RPp1/2P5c/N1C1B3N/1r2A4/2B1KA3 b - - 0 1"
     },
     {
       "id": "6369149d-f3c2-5a85-92cc-0487f61e94c1",
@@ -449063,7 +449063,7 @@
           "comment": "Đen dùng Mã che chắn cung và chờ cơ phản kích. Đây là nước đặt nền cho kế hoạch ép tuyến ở những nhịp sau"
         }
       ],
-      "initialFen": "4kab2/4a4/2n1b4/p1p1p3p/1cP2n3/PN4B1r/4P1cR1/2CCB1N2/9/3AKA3 w - - 0 1"
+      "initialFen": "4kab2/4a4/2n1b4/p1p1p3p/1cP2n3/PN4B1r/4P1cR1/2CCB1N2/9/3AKA3 b - - 0 1"
     },
     {
       "id": "bfce3f73-9995-5459-9876-80aa9222ea16",
@@ -449376,7 +449376,7 @@
           "comment": "Đen giữ Pháo ở vị trí có ngòi, tránh đổi quân bất lợi; trọng tâm nằm ở cánh trái. Nước này giữ liên kết quân và không cho đối phương dễ phản tiên"
         }
       ],
-      "initialFen": "4kab2/4a4/3cb3c/2n1pP2p/p8/1r7/P3P2CP/2p1B1N2/4A4/R2CKAB2 w - - 0 1"
+      "initialFen": "4kab2/4a4/3cb3c/2n1pP2p/p8/1r7/P3P2CP/2p1B1N2/4A4/R2CKAB2 b - - 0 1"
     },
     {
       "id": "50d77d82-a0a4-5945-99e1-743bfe192da6",
@@ -451792,7 +451792,7 @@
           "comment": "Đỏ đặt Xe lên trục quan trọng, buộc đối phương thu hẹp thế; trọng tâm nằm ở trung lộ. Nước này giữ liên kết quân và không cho đối phương dễ phản tiên"
         }
       ],
-      "initialFen": "4ka3/4a4/4b4/p3p3p/2p2P3/3rc4/n1P2R3/1C2B1C2/4A2r1/2BAK1R2 w - - 0 1"
+      "initialFen": "4ka3/4a4/4b4/p3p3p/2p2P3/3rc4/n1P2R3/1C2B1C2/4A2r1/2BAK1R2 b - - 0 1"
     },
     {
       "id": "f24dc70b-0645-5f6c-ba93-cdba90bf49c4",
@@ -453088,7 +453088,7 @@
           "comment": "Đen ăn Pháo đúng thời điểm, buộc đối phương phải ứng phó bị động; trọng tâm nằm ở khu vực trung tâm, mục tiêu là gây áp lực sát cung. Ý đồ là gom lực vào điểm yếu thay vì đổi quân vội vàng"
         }
       ],
-      "initialFen": "1r1ak1br1/4a4/2c1b1n2/p5p1p/1n2CN3/3p2PN1/P6cP/B7C/3R5/3AKABR1 w - - 0 1"
+      "initialFen": "1r1ak1br1/4a4/2c1b1n2/p5p1p/1n2CN3/3p2PN1/P6cP/B7C/3R5/3AKABR1 b - - 0 1"
     },
     {
       "id": "88cf1074-733c-5a87-ac26-1d6fa7010284",
@@ -454214,7 +454214,7 @@
           "comment": "Đen ăn Mã đúng thời điểm, buộc đối phương phải ứng phó bị động; trọng tâm nằm ở khu vực trung tâm. Sau nước này, thế phối hợp giữa các quân trở nên rõ ràng hơn"
         }
       ],
-      "initialFen": "2rakab2/9/4b1n2/p3p4/2r5p/1R1N2R1c/P3P4/4B1C2/9/3AKAB2 w - - 0 1"
+      "initialFen": "2rakab2/9/4b1n2/p3p4/2r5p/1R1N2R1c/P3P4/4B1C2/9/3AKAB2 b - - 0 1"
     },
     {
       "id": "057eb266-a744-59e4-8635-d3ffc49893e7",
@@ -456740,7 +456740,7 @@
           "comment": "Đen dùng Mã che chắn cung và chờ cơ phản kích; mục tiêu là gây áp lực sát cung. Sau nước này, thế phối hợp giữa các quân trở nên rõ ràng hơn"
         }
       ],
-      "initialFen": "2baka3/c8/2n1b1n2/p3p3p/2p3r2/2P2R1N1/P3P3P/2N3C1B/9/2BAKA3 w - - 0 1"
+      "initialFen": "2baka3/c8/2n1b1n2/p3p3p/2p3r2/2P2R1N1/P3P3P/2N3C1B/9/2BAKA3 b - - 0 1"
     },
     {
       "id": "b8b0ec57-6330-5755-be60-acaeda24104a",
@@ -457586,7 +457586,7 @@
           "comment": "Đen giữ Pháo ở vị trí có ngòi, tránh đổi quân bất lợi; trọng tâm nằm ở cánh trái. Đây là nước đặt nền cho kế hoạch ép tuyến ở những nhịp sau"
         }
       ],
-      "initialFen": "r3kabr1/4a4/2n1b4/p1p1p3p/6p2/2PN5/Pc2P1c1P/4C4/4NR3/1RBAKAB2 w - - 0 1"
+      "initialFen": "r3kabr1/4a4/2n1b4/p1p1p3p/6p2/2PN5/Pc2P1c1P/4C4/4NR3/1RBAKAB2 b - - 0 1"
     },
     {
       "id": "509fc373-dfc7-5386-9d7f-e85fffd206ab",
@@ -460249,7 +460249,7 @@
           "comment": "Đen Tốt giữ nhịp nhỏ nhưng làm rộng đường triển khai; Tốt đã qua hà nên sức uy hiếp tăng rõ. Điểm chính là giữ nhịp, tránh tham quân khi thế chưa đủ chắc"
         }
       ],
-      "initialFen": "4kab2/4a4/2c1b4/8p/3r2p2/2P6/4P3P/R2CB1N1n/9/2BAKA3 w - - 0 1"
+      "initialFen": "4kab2/4a4/2c1b4/8p/3r2p2/2P6/4P3P/R2CB1N1n/9/2BAKA3 b - - 0 1"
     },
     {
       "id": "bd5f02eb-e158-5744-9540-8e7597bb7ec4",
@@ -460783,7 +460783,7 @@
           "comment": "Đen đưa Xe vào vị trí cơ động để phối hợp với Mã Pháo; trọng tâm nằm ở trung lộ, mục tiêu là gây áp lực sát cung. Điểm chính là giữ nhịp, tránh tham quân khi thế chưa đủ chắc"
         }
       ],
-      "initialFen": "3ak1b2/4a4/2n1bc3/p1C1p3p/5r1r1/1R4R2/P1P1c3P/N1C1B4/4A4/4KAB2 w - - 0 1"
+      "initialFen": "3ak1b2/4a4/2n1bc3/p1C1p3p/5r1r1/1R4R2/P1P1c3P/N1C1B4/4A4/4KAB2 b - - 0 1"
     },
     {
       "id": "c4e035f8-d749-58a2-97d3-4e7ccc646fb0",
@@ -462586,7 +462586,7 @@
           "comment": "Đen dùng Mã che chắn cung và chờ cơ phản kích; mục tiêu là gây áp lực sát cung. Ý đồ là gom lực vào điểm yếu thay vì đổi quân vội vàng"
         }
       ],
-      "initialFen": "1r2kab2/4a4/c1ncb1n2/p3p1C2/2p3p2/3R5/P1P1P1P1P/N1C1B1N2/9/2BAKA3 w - - 0 1"
+      "initialFen": "1r2kab2/4a4/c1ncb1n2/p3p1C2/2p3p2/3R5/P1P1P1P1P/N1C1B1N2/9/2BAKA3 b - - 0 1"
     },
     {
       "id": "cd18782f-d843-5575-9475-4c69322470da",

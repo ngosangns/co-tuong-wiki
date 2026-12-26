@@ -191,36 +191,53 @@ def stable_move_uuid(parent_fen: str, move: dict[str, Any]) -> str:
     return str(uuid.uuid5(NAMESPACE, signature))
 
 
-OPENING_NAMES: dict[str, str] = {
-    "c3c4": "Pháo đầu (中央炮)",
-    "c3c5": "Pháo đầu cản mã",
-    "h2e2": "Bình phong mã (屏风马)",
-    "h2g3": "Bình phong mã chậm",
-    "h2h3": "Mã lên cao",
-    "b0c2": "Mã thông thủ (马跳出)",
-    "b0a2": "Mã biên",
-    "a0a1": "Xe pháo lên",
-    "a0a2": "Xe lên 2",
-    "d0d1": "Sĩ lên",
-    "f0f1": "Sĩ lên phải",
-    "g0g1": "Tượng lên",
-    "e0e1": "Tướng lên",
-    "i0h0": "Xe qua đường",
+# Opening names keyed by the exact UCI move sequence from the standard
+# starting position. Only moves whose names are certain from the move itself
+# are listed; custom starting positions and any other sequence stay unnamed.
+OPENING_NAMES: dict[tuple[str, ...], str] = {
+    # Red's first move.
+    ("h2e2",): "Pháo đầu",
+    ("b2e2",): "Pháo đầu",
+    ("h0g2",): "Khởi mã",
+    ("b0c2",): "Khởi mã",
+    ("g0e2",): "Phi tượng",
+    ("c0e2",): "Phi tượng",
+    ("c3c4",): "Tiên nhân chỉ lộ",
+    ("g3g4",): "Tiên nhân chỉ lộ",
+    # Black answers to the central cannon only.
+    ("h2e2", "b9c7"): "Bình phong mã",
+    ("h2e2", "h9g7"): "Bình phong mã",
+    ("b2e2", "b9c7"): "Bình phong mã",
+    ("b2e2", "h9g7"): "Bình phong mã",
+    ("h2e2", "h7e7"): "Thuận pháo",
+    ("h2e2", "b7e7"): "Nghịch pháo",
+    ("b2e2", "b7e7"): "Thuận pháo",
+    ("b2e2", "h7e7"): "Nghịch pháo",
 }
+
+
+def engine_move_key(move: dict[str, Any]) -> str:
+    return (
+        f"{chr(ord('a') + move['from']['file'])}{9 - move['from']['rank']}"
+        f"{chr(ord('a') + move['to']['file'])}{9 - move['to']['rank']}"
+    )
 
 
 def build_book(lessons: Iterable[dict[str, Any]], depth: int) -> dict[str, dict[str, Any]]:
     edge_frequency: dict[tuple[str, str], int] = defaultdict(int)
     move_meta: dict[tuple[str, str], dict[str, Any]] = {}
+    named_edges: dict[tuple[str, str], str] = {}
     position_visit: dict[str, int] = defaultdict(int)
 
     for lesson in lessons:
         opening_fen = (lesson.get("initialFen") or "").strip() or DEFAULT_XIANGQI_FEN
+        standard_root = opening_fen == DEFAULT_XIANGQI_FEN
         for line in lesson.get("lines", []):
             moves = line.get("moves") or []
             if not moves:
                 continue
             board = BoardState.from_fen(opening_fen)
+            move_sequence: list[str] = []
             for idx, move in enumerate(moves[:depth]):
                 side = move.get("side")
                 if side is None:
@@ -238,10 +255,17 @@ def build_book(lessons: Iterable[dict[str, Any]], depth: int) -> dict[str, dict[
                 edge = (parent_fen, move_key)
                 edge_frequency[edge] += 1
                 if edge not in move_meta:
-                    move_meta[edge] = {
-                        "notation": notation,
-                        "name": OPENING_NAMES.get(f"{chr(ord('a') + move['from']['file'])}{9 - move['from']['rank']}{chr(ord('a') + move['to']['file'])}{9 - move['to']['rank']}", ""),
-                    }
+                    move_meta[edge] = {"notation": notation}
+                if standard_root:
+                    move_sequence.append(engine_move_key(move))
+                    name = OPENING_NAMES.get(tuple(move_sequence), "")
+                    if name:
+                        existing = named_edges.get(edge)
+                        if existing is not None and existing != name:
+                            raise ValueError(
+                                f"conflicting opening names {existing!r} and {name!r} for {edge}"
+                            )
+                        named_edges[edge] = name
                 position_visit[parent_fen] += 1
                 try:
                     board = board.apply(move)
@@ -256,7 +280,7 @@ def build_book(lessons: Iterable[dict[str, Any]], depth: int) -> dict[str, dict[
         children["moves"].append({
             "move": move_key,
             "notation": meta["notation"],
-            "name": meta["name"],
+            "name": named_edges.get((parent_fen, move_key), ""),
             "frequency": freq,
             "popularity": round(freq / max(visits, 1), 4),
         })
